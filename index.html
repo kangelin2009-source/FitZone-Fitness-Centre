@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitZone Fitness Centre | Forge Your Strongest Self</title>
+  <meta name="description" content="FitZone Fitness Centre — Modern equipment, certified trainers, 80+ weekly classes, personalized nutrition & workout plans, and flexible memberships." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Oswald (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            fz: {
+              black: '#0B0D10',
+              surface: '#14171D',
+              card: '#1B1F27',
+              border: '#282E3A',
+              red: '#EF233C',
+              darkred: '#D90429',
+              muted: '#9CA3AF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.02em;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282E3A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EF233C;
+    }
+    /* Subtle Fade-In Animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-page {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    /* Glassmorphism utility */
+    .glass-nav {
+      background: rgba(11, 13, 16, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-fz-black text-white selection:bg-fz-red selection:text-white">
+
+  <!-- TOP SECURITY & EMERGENCY STRIP -->
+  <div class="bg-fz-surface border-b border-fz-border text-xs text-gray-300 py-1.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+          <i class="fa-solid fa-lock text-[10px]"></i> 256-Bit SSL Secured Portal
+        </span>
+        <span class="hidden sm:inline text-gray-500">|</span>
+        <span class="hidden sm:inline"><i class="fa-regular fa-clock text-fz-red mr-1"></i> Open Daily: 5:00 AM – 11:00 PM</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openLegalModal('emergency')" class="text-amber-400 hover:underline flex items-center gap-1 font-medium">
+          <i class="fa-solid fa-kit-medical"></i> Emergency / AED Info
+        </button>
+        <span class="text-gray-600">|</span>
+        <button onclick="navigateTo('admin')" class="text-gray-300 hover:text-fz-red transition font-medium flex items-center gap-1">
+          <i class="fa-solid fa-shield-halved"></i> Staff / Admin Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-fz-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fz-red to-fz-darkred flex items-center justify-center shadow-lg shadow-fz-red/30 group-hover:scale-105 transition">
+            <i class="fa-solid fa-dumbbell text-white text-lg -rotate-45"></i>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-bold tracking-wider uppercase text-white block leading-none">
+              FIT<span class="text-fz-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400 block mt-0.5">Fitness Centre</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Home</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">About</button>
+          <button data-nav="memberships" onclick="navigateTo('memberships')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Memberships</button>
+          <button data-nav="classes" onclick="navigateTo('classes')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Classes</button>
+          <button data-nav="trainers" onclick="navigateTo('trainers')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Trainers</button>
+          <button data-nav="tools" onclick="navigateTo('tools')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Fitness Tools</button>
+          <button data-nav="gallery" onclick="navigateTo('gallery')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Gallery</button>
+          <button data-nav="blog" onclick="navigateTo('blog')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Blog</button>
+          <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition">Contact</button>
+        </nav>
+
+        <!-- Right CTA & Member Actions -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <button onclick="openTrialModal()" class="px-3.5 py-2 rounded-xl border border-fz-border hover:border-fz-red text-sm font-semibold text-gray-200 hover:text-white transition">
+            Free Trial
+          </button>
+          <button id="header-member-btn" onclick="navigateTo('member')" class="px-3.5 py-2 rounded-xl bg-fz-surface hover:bg-fz-card border border-fz-border text-sm font-semibold text-white flex items-center gap-2 transition">
+            <i class="fa-solid fa-user text-fz-red"></i>
+            <span id="header-member-label">Member Login</span>
+          </button>
+          <button onclick="navigateTo('memberships')" class="px-4 py-2 rounded-xl bg-fz-red hover:bg-fz-darkred text-sm font-bold text-white shadow-lg shadow-fz-red/25 transition">
+            Join Now
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 xl:hidden">
+          <button onclick="navigateTo('member')" aria-label="Member Portal" class="md:hidden p-2.5 rounded-xl bg-fz-surface border border-fz-border text-white">
+            <i class="fa-solid fa-user text-fz-red"></i>
+          </button>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" class="p-2.5 rounded-xl bg-fz-surface border border-fz-border text-white hover:border-fz-red transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden bg-fz-surface border-t border-fz-border px-4 pt-3 pb-6 space-y-2">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Home</button>
+        <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">About Us</button>
+        <button data-nav="memberships" onclick="navigateTo('memberships'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Memberships</button>
+        <button data-nav="classes" onclick="navigateTo('classes'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Classes & Schedule</button>
+        <button data-nav="trainers" onclick="navigateTo('trainers'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Trainers</button>
+        <button data-nav="tools" onclick="navigateTo('tools'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Fitness Tools</button>
+        <button data-nav="gallery" onclick="navigateTo('gallery'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Gallery & Stories</button>
+        <button data-nav="blog" onclick="navigateTo('blog'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Blog</button>
+        <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium">Contact</button>
+        <button data-nav="member" onclick="navigateTo('member'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium text-fz-red">Member Portal</button>
+        <button data-nav="admin" onclick="navigateTo('admin'); toggleMobileMenu()" class="nav-link text-left px-3 py-2.5 rounded-xl text-sm font-medium text-amber-400">Admin Panel</button>
+      </div>
+      <div class="pt-3 border-t border-fz-border flex flex-col sm:flex-row gap-2.5">
+        <button onclick="openTrialModal(); toggleMobileMenu()" class="w-full py-3 rounded-xl border border-fz-border text-sm font-semibold text-white">Book a Free Trial</button>
+        <button onclick="navigateTo('memberships'); toggleMobileMenu()" class="w-full py-3 rounded-xl bg-fz-red text-sm font-bold text-white">Join Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB BAR (Visible on sub-pages) -->
+  <div id="breadcrumb-bar" class="hidden bg-fz-surface/70 border-b border-fz-border py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-gray-400">
+        <button onclick="navigateTo('home')" class="hover:text-white transition flex items-center gap-1">
+          <i class="fa-solid fa-house text-fz-red"></i> Home
+        </button>
+        <i class="fa-solid fa-chevron-right text-[10px] text-gray-600"></i>
+        <span id="breadcrumb-current" class="text-white font-semibold">Page</span>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('classes')" class="text-gray-400 hover:text-fz-red transition hidden sm:inline">View Classes</button>
+        <button onclick="openTrialModal()" class="text-fz-red hover:underline font-semibold">Book Free Trial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-content" class="flex-grow">
+    <!-- Dynamic View Rendered via JS -->
+  </main>
+
+  <!-- COMPREHENSIVE FOOTER -->
+  <footer class="bg-fz-surface border-t border-fz-border mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-fz-red flex items-center justify-center">
+              <i class="fa-solid fa-dumbbell text-white text-lg -rotate-45"></i>
+            </div>
+            <div>
+              <span class="font-display text-2xl font-bold tracking-wider uppercase text-white block leading-none">FIT<span class="text-fz-red">ZONE</span></span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400">Fitness Centre</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-md">
+            Empowering every body to move stronger, recover smarter, and live healthier. Equipped with Olympic strength racks, turf arenas, boutique group studios, and certified performance coaches.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#contact" onclick="navigateTo('contact'); return false;" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-fz-card border border-fz-border hover:border-fz-red hover:text-fz-red flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" onclick="navigateTo('contact'); return false;" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-fz-card border border-fz-border hover:border-fz-red hover:text-fz-red flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#contact" onclick="navigateTo('contact'); return false;" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-fz-card border border-fz-border hover:border-fz-red hover:text-fz-red flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#contact" onclick="navigateTo('contact'); return false;" aria-label="X Twitter" class="w-10 h-10 rounded-xl bg-fz-card border border-fz-border hover:border-fz-red hover:text-fz-red flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-display text-lg uppercase tracking-wider text-white mb-4">Explore</h3>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><button onclick="navigateTo('about')" class="hover:text-fz-red transition">About FitZone</button></li>
+            <li><button onclick="navigateTo('memberships')" class="hover:text-fz-red transition">Membership Plans</button></li>
+            <li><button onclick="navigateTo('classes')" class="hover:text-fz-red transition">Classes & Timetable</button></li>
+            <li><button onclick="navigateTo('trainers')" class="hover:text-fz-red transition">Certified Trainers</button></li>
+            <li><button onclick="navigateTo('tools')" class="hover:text-fz-red transition">BMI & Calorie Calculators</button></li>
+            <li><button onclick="navigateTo('gallery')" class="hover:text-fz-red transition">Gallery & Transformations</button></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Safety -->
+        <div>
+          <h3 class="font-display text-lg uppercase tracking-wider text-white mb-4">Policies & Safety</h3>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-fz-red transition">Privacy Policy</button></li>
+            <li><button onclick="openLegalModal('terms')" class="hover:text-fz-red transition">Terms & Conditions</button></li>
+            <li><button onclick="openLegalModal('refund')" class="hover:text-fz-red transition">Refund & Cancellation Policy</button></li>
+            <li><button onclick="openLegalModal('health')" class="hover:text-fz-red transition">Health Declaration</button></li>
+            <li><button onclick="openLegalModal('waiver')" class="hover:text-fz-red transition">Liability Waiver</button></li>
+            <li><button onclick="openLegalModal('emergency')" class="hover:text-amber-400 transition">Emergency & AED Protocol</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Hours -->
+        <div>
+          <h3 class="font-display text-lg uppercase tracking-wider text-white mb-4">Visit Us</h3>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-fz-red mt-1"></i>
+              <span>4th Floor, Apex Arena Complex, MG Road, Bengaluru 560001</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-fz-red"></i>
+              <span>+91 80 4123 9800</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-truck-medical text-amber-400"></i>
+              <span>Emergency Desk: +91 98450 91100</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-fz-red"></i>
+              <span>hello@fitzonecentre.com</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-regular fa-clock text-fz-red mt-1"></i>
+              <span>Mon–Sat: 5:00 AM – 11:00 PM<br/>Sun: 6:00 AM – 9:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-fz-border mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© 2026 FitZone Fitness Centre Pvt. Ltd. All rights reserved. Information provided is general fitness guidance and not medical advice.</p>
+        <div class="flex items-center gap-4">
+          <button onclick="showCookieBanner()" class="hover:text-gray-300">Cookie Settings</button>
+          <span>•</span>
+          <button onclick="navigateTo('admin')" class="hover:text-gray-300">Admin Portal</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-fz-card border border-fz-border rounded-2xl p-5 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-fz-red/15 text-fz-red flex items-center justify-center shrink-0 mt-0.5">
+        <i class="fa-solid fa-cookie-bite"></i>
+      </div>
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-sm text-white">Privacy & Cookie Preferences</h4>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          We use essential session cookies for secure member login, booking protection, and personalized workout tracking.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="acceptCookies('all')" class="px-3.5 py-1.5 rounded-lg bg-fz-red hover:bg-fz-darkred text-xs font-bold text-white transition">Accept All</button>
+          <button onclick="acceptCookies('essential')" class="px-3.5 py-1.5 rounded-lg bg-fz-surface border border-fz-border hover:border-gray-500 text-xs font-semibold text-gray-200 transition">Essential Only</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2.5 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- GLOBAL MODAL BACKDROP (Checkout, Free Trial, Legal Policies, Lightbox, Article Reader) -->
+  <div id="global-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div id="global-modal-box" class="bg-fz-surface border border-fz-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-page">
+      <!-- Modal content injected dynamically -->
+    </div>
+  </div>
+
+  <!-- APPLICATION STATE & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. REALISTIC SEED DATA & CENTRALIZED APPLICATION STATE
+    // =========================================================================
+    const FALLBACK_IMG = "https://placehold.co/800x500/14171D/EF233C?text=FitZone+Fitness+Centre";
+
+    const STATE = {
+      currentPage: 'home',
+      // Membership Selection State
+      selectedDuration: 'quarterly', // monthly, quarterly, halfyearly, annual
+      selectedCategory: 'individual', // individual, student, couple, family, corporate
+      // Classes Filter State
+      classFilters: { type: 'All', trainer: 'All', day: 'All', difficulty: 'All' },
+      // Gallery Filter State
+      galleryFilter: 'All',
+      // Blog Filter State
+      blogCategory: 'All',
+      blogSearch: '',
+      // Admin RBAC Role
+      adminRole: 'Administrator', // Administrator, Receptionist, Trainer
+      adminTab: 'overview',
+      // Logged-in Member State (null or user object)
+      currentUser: null,
+      // Fitness Tools State
+      bmiUnit: 'metric',
+      goals: [
+        { id: 1, title: 'Lose 5 kg Body Fat', current: 3.2, target: 5, unit: 'kg', completed: false },
+        { id: 2, title: 'Barbell Squat 100 kg', current: 85, target: 100, unit: 'kg', completed: false },
+        { id: 3, title: 'Attend 16 Classes This Month', current: 16, target: 16, unit: 'classes', completed: true }
+      ],
+      progressLogs: [
+        { date: '2026-10-01', weight: 78.5, waist: 86, chest: 101, milestone: 'Baseline Fitness Assessment' },
+        { date: '2026-11-01', weight: 76.4, waist: 83.5, chest: 101.5, milestone: 'Completed 5K Cardio Endurance Test' },
+        { date: '2026-12-01', weight: 75.3, waist: 82, chest: 102, milestone: '10 Unbroken Pull-Ups Achieved' }
+      ],
+      // Core Entities
+      trainers: [
+        {
+          id: 't1',
+          name: 'Vikram Rathore',
+          role: 'Head Strength & Conditioning Coach',
+          image: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=600&q=80',
+          qualifications: 'M.Sc. Sports Science, CSCS',
+          certifications: ['NSCA-CSCS', 'CrossFit Level 2', 'CPR/AED Certified'],
+          experience: 11,
+          specialisations: ['Strength Training', 'CrossFit', 'Athletic Hypertrophy'],
+          availability: 'Mon–Sat: 6:00 AM – 2:00 PM',
+          rate: 1200,
+          bio: 'Former national powerlifting medalist specializing in progressive barbell mechanics, injury-resilient strength building, and body recomposition.'
+        },
+        {
+          id: 't2',
+          name: 'Ananya Sharma',
+          role: 'Lead Yoga & Mobility Specialist',
+          image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80',
+          qualifications: 'B.P.Ed, RYT-500 Ashtanga & Vinyasa',
+          certifications: ['Yoga Alliance RYT-500', 'ACE Functional Mobility', 'Pre/Post-Natal Certified'],
+          experience: 8,
+          specialisations: ['Yoga', 'Mobility & Recovery', 'Breathwork'],
+          availability: 'Mon–Sun: 7:00 AM – 1:00 PM',
+          rate: 950,
+          bio: 'Blends traditional Ashtanga alignment with modern myofascial mobility drills to restore joint health, posture, and mental clarity.'
+        },
+        {
+          id: 't3',
+          name: 'Marcus D’Souza',
+          role: 'HIIT, Spinning & Metabolic Conditioning Coach',
+          image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80',
+          qualifications: 'B.Sc. Exercise Physiology',
+          certifications: ['NASM-CPT', 'Schwinn Indoor Cycling', 'TRX Suspension Pro'],
+          experience: 7,
+          specialisations: ['HIIT', 'Spinning', 'Cardio', 'Fat Loss'],
+          availability: 'Tue–Sun: 4:00 PM – 10:00 PM',
+          rate: 1050,
+          bio: 'High-energy conditioning specialist known for heart-rate-zone endurance programming and electric studio cycling playlists.'
+        },
+        {
+          id: 't4',
+          name: 'Priya Nair',
+          role: 'Zumba, Aerobics & Group Fitness Director',
+          image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=80',
+          qualifications: 'Licensed Zumba® ZIN & AFAA Group Ex',
+          certifications: ['Zumba® Pro & Strong Nation', 'AFAA Group Fitness', 'Precision Nutrition L1'],
+          experience: 9,
+          specialisations: ['Zumba', 'Aerobics', 'Core & Conditioning'],
+          availability: 'Mon–Sat: 8:00 AM – 12:00 PM & 5:00 PM – 8:00 PM',
+          rate: 900,
+          bio: 'Turns calorie-burning cardio into an unforgettable celebration with rhythm-driven Zumba and high-tempo step aerobics.'
+        }
+      ],
+      classes: [
+        { id: 'c1', name: 'Power Ashtanga Yoga', type: 'Yoga', trainer: 'Ananya Sharma', day: 'Monday', time: '06:30 AM', duration: '60 min', difficulty: 'Beginner', capacity: 20, booked: 14, waitlist: 0 },
+        { id: 'c2', name: 'Olympic Barbell Strength', type: 'Strength Training', trainer: 'Vikram Rathore', day: 'Monday', time: '07:30 AM', duration: '60 min', difficulty: 'Intermediate', capacity: 14, booked: 14, waitlist: 2 },
+        { id: 'c3', name: 'Inferno HIIT Burn', type: 'HIIT', trainer: 'Marcus D’Souza', day: 'Tuesday', time: '06:00 PM', duration: '45 min', difficulty: 'Advanced', capacity: 18, booked: 15, waitlist: 0 },
+        { id: 'c4', name: 'Latin Rhythm Zumba', type: 'Zumba', trainer: 'Priya Nair', day: 'Wednesday', time: '07:00 PM', duration: '50 min', difficulty: 'Beginner', capacity: 25, booked: 19, waitlist: 0 },
+        { id: 'c5', name: 'WOD CrossFit Engine', type: 'CrossFit', trainer: 'Vikram Rathore', day: 'Thursday', time: '06:30 AM', duration: '60 min', difficulty: 'Advanced', capacity: 12, booked: 11, waitlist: 0 },
+        { id: 'c6', name: 'Neon Peloton Spinning', type: 'Spinning', trainer: 'Marcus D’Souza', day: 'Friday', time: '06:30 PM', duration: '45 min', difficulty: 'Intermediate', capacity: 22, booked: 22, waitlist: 1 },
+        { id: 'c7', name: 'High-Energy Step Aerobics', type: 'Aerobics', trainer: 'Priya Nair', day: 'Saturday', time: '09:00 AM', duration: '50 min', difficulty: 'Beginner', capacity: 24, booked: 16, waitlist: 0 },
+        { id: 'c8', name: 'Endurance Zone Cardio & Core', type: 'Cardio', trainer: 'Marcus D’Souza', day: 'Sunday', time: '08:30 AM', duration: '45 min', difficulty: 'Intermediate', capacity: 20, booked: 12, waitlist: 0 }
+      ],
+      members: [
+        { id: 'M-1042', name: 'Rohan Kulkarni', email: 'rohan.k@example.com', phone: '+91 98765 43210', plan: 'Pro Annual (Individual)', status: 'Active', expiry: '2027-03-15', attendance: 22, bookedClasses: ['c1', 'c3'] },
+        { id: 'M-1043', name: 'Sneha Menon', email: 'sneha.m@example.com', phone: '+91 98220 11455', plan: 'Elite Quarterly (Couple)', status: 'Active', expiry: '2027-01-20', attendance: 18, bookedClasses: ['c4'] },
+        { id: 'M-1044', name: 'Arjun Verma', email: 'arjun.v@example.com', phone: '+91 97111 66789', plan: 'Starter Monthly (Student)', status: 'Expiring Soon', expiry: '2026-12-08', attendance: 14, bookedClasses: [] }
+      ],
+      payments: [
+        { id: 'INV-2026-8841', member: 'Rohan Kulkarni', item: 'Pro Annual Membership', amount: 18878, method: 'UPI', date: '2026-03-15', status: 'Paid' },
+        { id: 'INV-2026-9012', member: 'Sneha Menon', item: 'Elite Quarterly Couple Plan', amount: 14158, method: 'Credit Card', date: '2026-10-20', status: 'Paid' },
+        { id: 'INV-2026-9155', member: 'Rohan Kulkarni', item: '1-on-1 PT Session (Vikram Rathore)', amount: 1416, method: 'Digital Wallet', date: '2026-11-22', status: 'Paid' }
+      ],
+      gallery: [
+        { id: 'g1', category: 'Equipment', title: 'Olympic Lifting Platforms & Calibrated Plates', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80', type: 'Photo' },
+        { id: 'g2', category: 'Classes', title: 'Evening High-Intensity Turf Conditioning', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80', type: 'Video Highlight' },
+        { id: 'g3', category: 'Trainers', title: '1-on-1 Biomechanics & Form Coaching', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80', type: 'Photo' },
+        { id: 'g4', category: 'Events', title: 'FitZone Summer Deadlift & CrossFit Throwdown', img: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80', type: 'Event Recap' },
+        { id: 'g5', category: 'Member Activities', title: 'Sunrise Rooftop Mobility & Breathwork', img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80', type: 'Photo' },
+        { id: 'g6', category: 'Equipment', title: 'Dedicated Cardio Deck & Assault AirBikes', img: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80', type: 'Photo' }
+      ],
+      testimonials: [
+        {
+          id: 'rev1',
+          name: 'Karthik Subramanian',
+          role: 'Member since 2024 • Lost 14 kg',
+          rating: 5,
+          quote: 'FitZone completely transformed how I approach strength training. Vikram corrected my squat form in week one, and the 5 AM opening time fits my work schedule effortlessly.',
+          beforeAfter: '92 kg → 78 kg in 7 months',
+          consentVerified: true
+        },
+        {
+          id: 'rev2',
+          name: 'Meera Deshmukh',
+          role: 'Member since 2025 • Marathon Finisher',
+          rating: 5,
+          quote: 'The Spinning and Yoga classes strike the exact balance between high-output conditioning and deep recovery. Spotless locker rooms and zero ego on the gym floor.',
+          beforeAfter: 'Completed First Half-Marathon',
+          consentVerified: true
+        },
+        {
+          id: 'rev3',
+          name: 'Aditya & Neha Joshi',
+          role: 'Couple Plan Members',
+          rating: 5,
+          quote: 'Joining on the Couple Membership kept both of us accountable. We love tracking our milestones in the member portal and attending Saturday Zumba together.',
+          beforeAfter: 'Combined 18 kg Fat Loss',
+          consentVerified: true
+        }
+      ],
+      blogs: [
+        {
+          id: 'b1',
+          title: 'Progressive Overload 101: How to Build Real Strength Safely',
+          category: 'Exercise',
+          author: 'Vikram Rathore, CSCS',
+          date: 'Nov 24, 2026',
+          readTime: '5 min read',
+          img: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Adding weight to the bar every week isn’t the only way to grow stronger. Discover tempo control, volume landmarks, and deload weeks.',
+          content: 'True strength progression relies on systematic stress followed by adequate recovery. Instead of maxing out every session, aim to add 1–2 reps per set or 2.5 kg on compound lifts once you hit the top of your rep range with clean technique. Always prioritize spinal bracing, controlled eccentrics, and structured deload weeks every 6 to 8 weeks.'
+        },
+        {
+          id: 'b2',
+          title: 'Pre- & Post-Workout Fueling: Practical Indian & Global Macros',
+          category: 'Nutrition',
+          author: 'Priya Nair, PN1',
+          date: 'Nov 18, 2026',
+          readTime: '6 min read',
+          img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Learn how to time complex carbohydrates and complete proteins around morning or late-evening training sessions without complicated meal prep.',
+          content: 'For early morning sessions, a fast-digesting carbohydrate like a banana with whey isolate or soaked almonds prevents energy crashes. Post-training, combine 25–35g of high-bioavailability protein (paneer, eggs, tofu, chicken, or whey) with complex carbs like oats, brown rice, or sweet potato within 90 minutes to replenish muscle glycogen.'
+        },
+        {
+          id: 'b3',
+          title: 'Sleep, HRV & Active Recovery: Why Gains Happen Outside the Gym',
+          category: 'Recovery',
+          author: 'Ananya Sharma, RYT-500',
+          date: 'Nov 10, 2026',
+          readTime: '4 min read',
+          img: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Training provides the stimulus, but sleep and parasympathetic nervous system recovery build the muscle. Here is your 15-minute evening wind-down.',
+          content: 'Chronic soreness and stalled lifts are often signs of under-recovery rather than under-training. Aim for 7.5–8.5 hours of consistent sleep, hydrate with electrolytes after heavy sweat sessions, and incorporate 15 minutes of diaphragmatic breathing and thoracic mobility on rest days.'
+        },
+        {
+          id: 'b4',
+          title: 'Building Unbreakable Consistency: The 2-Day Rule for Busy Professionals',
+          category: 'Motivation',
+          author: 'Marcus D’Souza, NASM-CPT',
+          date: 'Nov 02, 2026',
+          readTime: '4 min read',
+          img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+          excerpt: 'Never miss two scheduled workouts in a row. How small minimum-effective-dose sessions protect your fitness identity during hectic workweeks.',
+          content: 'Perfection is the enemy of consistency. When travel or deadlines strike, switch to a 30-minute express kettlebell or bodyweight circuit rather than skipping entirely. Maintaining the habit loop keeps momentum alive all year long.'
+        }
+      ],
+      enquiries: [
+        { id: 'ENQ-101', name: 'Divya Krishnan', email: 'divya.k@example.com', phone: '+91 99001 22334', subject: 'Corporate Wellness Package for 25 Employees', status: 'New', date: '2026-11-30' },
+        { id: 'ENQ-102', name: 'Siddharth Rao', email: 'sid.rao@example.com', phone: '+91 98451 77889', subject: 'Wheelchair Accessibility & Rehab PT Inquiry', status: 'Replied', date: '2026-11-28' }
+      ],
+      offers: [
+        { code: 'FITSTART20', discountPct: 20, desc: '20% Off All Quarterly, Half-Yearly & Annual Plans', active: true },
+        { code: 'STUDENT15', discountPct: 15, desc: '15% Student Discount with Valid College ID', active: true }
+      ]
+    };
+
+    // =========================================================================
+    // 2. NAVIGATION, BREADCRUMBS & MODAL UTILITIES
+    // =========================================================================
+    const PAGE_TITLES = {
+      home: 'Home',
+      about: 'About Us & Facilities',
+      memberships: 'Membership Plans & Pricing',
+      classes: 'Classes & Weekly Schedule',
+      trainers: 'Certified Trainers',
+      member: 'Member Registration & Portal',
+      tools: 'Interactive Fitness & Nutrition Tools',
+      gallery: 'Gallery & Transformation Stories',
+      blog: 'Fitness & Wellness Blog',
+      contact: 'Contact Us & FAQ',
+      admin: 'Staff & Administration Panel'
+    };
+
+    function navigateTo(page) {
+      if (!PAGE_TITLES[page]) page = 'home';
+      STATE.currentPage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Update active nav styles
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === page) {
+          btn.classList.add('bg-fz-red', 'text-white', 'font-semibold');
+          btn.classList.remove('text-gray-300', 'hover:text-white', 'hover:bg-fz-card');
+        } else {
+          btn.classList.remove('bg-fz-red', 'text-white', 'font-semibold');
+          btn.classList.add('text-gray-300', 'hover:text-white', 'hover:bg-fz-card');
+        }
+      });
+
+      // Update Breadcrumb visibility
+      const bcBar = document.getElementById('breadcrumb-bar');
+      const bcCurr = document.getElementById('breadcrumb-current');
+      if (page === 'home') {
+        bcBar.classList.add('hidden');
+      } else {
+        bcBar.classList.remove('hidden');
+        bcCurr.textContent = PAGE_TITLES[page];
+      }
+
+      renderCurrentPage();
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'border-emerald-500/60 bg-fz-card text-white',
+        error: 'border-fz-red bg-fz-card text-white',
+        info: 'border-amber-400/60 bg-fz-card text-white'
+      };
+      const icons = {
+        success: '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>',
+        error: '<i class="fa-solid fa-circle-exclamation text-fz-red text-lg"></i>',
+        info: '<i class="fa-solid fa-circle-info text-amber-400 text-lg"></i>'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-start gap-3 p-4 rounded-xl border ${colors[type] || colors.success} shadow-2xl animate-page`;
+      toast.innerHTML = `
+        <div class="mt-0.5">${icons[type] || icons.success}</div>
+        <div class="text-xs sm:text-sm font-medium leading-snug flex-1">${message}</div>
+        <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4500);
+    }
+
+    function openModal(htmlContent, maxWidthClass = 'max-w-2xl') {
+      const modal = document.getElementById('global-modal');
+      const box = document.getElementById('global-modal-box');
+      box.className = `bg-fz-surface border border-fz-border rounded-2xl ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-page`;
+      box.innerHTML = htmlContent;
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('global-modal').classList.add('hidden');
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+    document.getElementById('global-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'global-modal') closeModal();
+    });
+
+    function acceptCookies(level) {
+      document.getElementById('cookie-banner').classList.add('hidden');
+      showToast(`Cookie preferences saved (${level === 'all' ? 'All Cookies' : 'Essential Security Cookies'}).`, 'info');
+    }
+    function showCookieBanner() {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 3. PAGE RENDERERS
+    // =========================================================================
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      switch (STATE.currentPage) {
+        case 'home': container.innerHTML = renderHomePage(); break;
+        case 'about': container.innerHTML = renderAboutPage(); break;
+        case 'memberships': container.innerHTML = renderMembershipsPage(); break;
+        case 'classes': container.innerHTML = renderClassesPage(); break;
+        case 'trainers': container.innerHTML = renderTrainersPage(); break;
+        case 'member': container.innerHTML = renderMemberPage(); break;
+        case 'tools': container.innerHTML = renderToolsPage(); break;
+        case 'gallery': container.innerHTML = renderGalleryPage(); break;
+        case 'blog': container.innerHTML = renderBlogPage(); break;
+        case 'contact': container.innerHTML = renderContactPage(); break;
+        case 'admin': container.innerHTML = renderAdminPage(); break;
+        default: container.innerHTML = renderHomePage();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: HOME PAGE
+    // -------------------------------------------------------------------------
+    function renderHomePage() {
+      return `
+        <div class="animate-page">
+          <!-- HERO SECTION -->
+          <section class="relative overflow-hidden border-b border-fz-border">
+            <div class="absolute inset-0 z-0">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
+                   onerror="this.src='${FALLBACK_IMG}'"
+                   alt="Athletes training with heavy barbells inside FitZone Fitness Centre"
+                   class="w-full h-full object-cover object-center opacity-35" />
+              <div class="absolute inset-0 bg-gradient-to-r from-fz-black via-fz-black/90 to-fz-black/50"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-fz-black via-transparent to-fz-black/40"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fz-red/15 border border-fz-red/40 text-fz-red text-xs font-bold uppercase tracking-widest">
+                  <span class="w-2 h-2 rounded-full bg-fz-red animate-ping"></span>
+                  New Season Enrolments Open • Save 20% with FITSTART20
+                </div>
+
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[1.03] text-white">
+                  FORGE YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-fz-red to-rose-400">STRONGEST SELF</span> AT FITZONE
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
+                  Step into a 22,000 sq. ft. high-performance training sanctuary built for every fitness level. Combine Olympic strength rigs, 80+ weekly studio classes, and science-backed coaching to unlock lasting results.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                  <button onclick="navigateTo('memberships')" class="px-7 py-4 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-fz-red/30 transition flex items-center gap-2">
+                    Join Now <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                  <button onclick="openTrialModal()" class="px-7 py-4 rounded-xl bg-white text-fz-black hover:bg-gray-200 font-bold text-sm sm:text-base uppercase tracking-wider transition flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check text-fz-red"></i> Book a Free Trial
+                  </button>
+                  <button onclick="navigateTo('classes')" class="px-6 py-4 rounded-xl bg-fz-surface/90 hover:bg-fz-card border border-fz-border text-white font-semibold text-sm sm:text-base uppercase tracking-wider transition">
+                    View Classes
+                  </button>
+                </div>
+
+                <!-- Trust Micro-Badges -->
+                <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-gray-400">
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-shield-heart text-fz-red"></i> Certified ACE & NSCA Coaches</span>
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-fz-red"></i> 5:00 AM – 11:00 PM Daily</span>
+                  <span class="flex items-center gap-2"><i class="fa-solid fa-ban text-fz-red"></i> Zero Hidden Lock-In Fees</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANIMATED FITNESS STATISTICS BAR -->
+          <section class="bg-fz-surface border-b border-fz-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="p-4 rounded-2xl bg-fz-card/60 border border-fz-border">
+                  <div class="font-display text-4xl sm:text-5xl font-bold text-white">2,500<span class="text-fz-red">+</span></div>
+                  <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Active Members</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-fz-card/60 border border-fz-border">
+                  <div class="font-display text-4xl sm:text-5xl font-bold text-white">35<span class="text-fz-red">+</span></div>
+                  <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Certified Coaches</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-fz-card/60 border border-fz-border">
+                  <div class="font-display text-4xl sm:text-5xl font-bold text-white">80<span class="text-fz-red">+</span></div>
+                  <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Weekly Group Classes</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-fz-card/60 border border-fz-border">
+                  <div class="font-display text-4xl sm:text-5xl font-bold text-white">98<span class="text-fz-red">%</span></div>
+                  <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-400 mt-1">Member Satisfaction</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BRIEF INTRO & 4 CORE HIGHLIGHTS -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+              <div class="max-w-2xl">
+                <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Why Choose FitZone</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase mt-2">Engineered For Real, Measurable Transformation</h2>
+              </div>
+              <p class="text-gray-400 text-sm sm:text-base max-w-md">
+                Whether you are picking up a dumbbell for the first time or preparing for a competitive race, FitZone surrounds you with pro-grade gear and supportive coaches.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-fz-surface border border-fz-border hover:border-fz-red/60 rounded-2xl p-6 transition group">
+                <div class="w-12 h-12 rounded-xl bg-fz-red/15 text-fz-red flex items-center justify-center text-xl mb-5 group-hover:bg-fz-red group-hover:text-white transition">
+                  <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold uppercase mb-2">Modern Equipment</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Eleiko calibrated plates, Hammer Strength plate-loaded machines, Assault AirBikes, Concept2 rowers, and a 40m sled turf track.
+                </p>
+              </div>
+
+              <div class="bg-fz-surface border border-fz-border hover:border-fz-red/60 rounded-2xl p-6 transition group">
+                <div class="w-12 h-12 rounded-xl bg-fz-red/15 text-fz-red flex items-center justify-center text-xl mb-5 group-hover:bg-fz-red group-hover:text-white transition">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold uppercase mb-2">Certified Trainers</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Every coach holds accredited NSCA, ACE, NASM, CrossFit, or RYT-500 credentials plus CPR/AED emergency certification.
+                </p>
+              </div>
+
+              <div class="bg-fz-surface border border-fz-border hover:border-fz-red/60 rounded-2xl p-6 transition group">
+                <div class="w-12 h-12 rounded-xl bg-fz-red/15 text-fz-red flex items-center justify-center text-xl mb-5 group-hover:bg-fz-red group-hover:text-white transition">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold uppercase mb-2">Flexible Timings</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Open 5:00 AM to 11:00 PM Monday–Saturday and 6:00 AM to 9:00 PM Sundays, with morning, midday, and late-evening classes.
+                </p>
+              </div>
+
+              <div class="bg-fz-surface border border-fz-border hover:border-fz-red/60 rounded-2xl p-6 transition group">
+                <div class="w-12 h-12 rounded-xl bg-fz-red/15 text-fz-red flex items-center justify-center text-xl mb-5 group-hover:bg-fz-red group-hover:text-white transition">
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold uppercase mb-2">Personalised Plans</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                  Complimentary InBody composition scan, custom 8-week training split, and practical nutrition targets tailored to your goals.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED MEMBERSHIP PACKAGES PREVIEW -->
+          <section class="bg-fz-surface border-y border-fz-border py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Transparent Pricing</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase mt-2">Featured Membership Packages</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                  Flexible durations, student & family privileges, and zero hidden charges. Compare all plans or start your free trial today.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Starter -->
+                <div class="bg-fz-card border border-fz-border rounded-2xl p-7 flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Starter Access</span>
+                    <h3 class="font-display text-2xl font-bold uppercase mt-1">Gym Floor & Cardio</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                      <span class="font-display text-4xl font-bold text-white">₹1,999</span>
+                      <span class="text-sm text-gray-400">/ month + GST</span>
+                    </div>
+                    <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Unlimited Gym & Cardio Deck Access</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Initial Fitness & BMI Assessment</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Digital Locker & Hot Showers</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Member Portal & Progress Tracker</li>
+                    </ul>
+                  </div>
+                  <button onclick="openCheckoutModal('Starter Monthly', 1999, 499)" class="mt-8 w-full py-3.5 rounded-xl bg-fz-surface hover:bg-fz-red border border-fz-border hover:border-fz-red font-bold text-sm uppercase tracking-wider transition">
+                    Join Starter
+                  </button>
+                </div>
+
+                <!-- Pro (Most Popular) -->
+                <div class="bg-fz-card border-2 border-fz-red rounded-2xl p-7 flex flex-col justify-between relative shadow-2xl shadow-fz-red/15">
+                  <div class="absolute -top-3.5 right-6 bg-fz-red text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                    Most Popular
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-fz-red">Pro All-Access</span>
+                    <h3 class="font-display text-2xl font-bold uppercase mt-1">Gym + Unlimited Classes</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                      <span class="font-display text-4xl font-bold text-white">₹4,999</span>
+                      <span class="text-sm text-gray-400">/ quarter + GST</span>
+                    </div>
+                    <ul class="mt-6 space-y-3 text-sm text-gray-200">
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Everything in Starter Access</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Unlimited Yoga, Zumba, HIIT & Spinning</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> 1 Personal Training Consultation</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Custom Workout & Macro Blueprint</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> 14-Day Membership Freeze Option</li>
+                    </ul>
+                  </div>
+                  <button onclick="openCheckoutModal('Pro Quarterly', 4999, 0)" class="mt-8 w-full py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-fz-red/25 transition">
+                    Join Pro Now
+                  </button>
+                </div>
+
+                <!-- Elite -->
+                <div class="bg-fz-card border border-fz-border rounded-2xl p-7 flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Elite Performance</span>
+                    <h3 class="font-display text-2xl font-bold uppercase mt-1">VIP + Monthly PT</h3>
+                    <div class="mt-4 flex items-baseline gap-1">
+                      <span class="font-display text-4xl font-bold text-white">₹15,999</span>
+                      <span class="text-sm text-gray-400">/ year + GST</span>
+                    </div>
+                    <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Unlimited Gym, CrossFit & All Classes</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> 4 Personal Training Sessions Included</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> Monthly Body Composition & Nutrition Review</li>
+                      <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-fz-red"></i> 2 Free Guest Passes Every Month</li>
+                    </ul>
+                  </div>
+                  <button onclick="openCheckoutModal('Elite Annual', 15999, 0)" class="mt-8 w-full py-3.5 rounded-xl bg-fz-surface hover:bg-fz-red border border-fz-border hover:border-fz-red font-bold text-sm uppercase tracking-wider transition">
+                    Join Elite
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center mt-10">
+                <button onclick="navigateTo('memberships')" class="inline-flex items-center gap-2 text-fz-red hover:text-white font-bold text-sm uppercase tracking-wider transition">
+                  Compare All Plans (Student, Couple, Family & Corporate) <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- CLIENT TESTIMONIALS & NEWSLETTER -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-20">
+            <!-- Testimonials -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Member Stories</span>
+                  <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">Real People. Verified Results.</h2>
+                </div>
+                <button onclick="navigateTo('gallery')" class="text-sm font-semibold text-gray-300 hover:text-fz-red transition">
+                  View Transformation Gallery <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${STATE.testimonials.map(t => `
+                  <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-4">
+                        <div class="text-amber-400 text-sm">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
+                        <span class="text-[11px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                          <i class="fa-solid fa-check-circle mr-1"></i>Verified Member
+                        </span>
+                      </div>
+                      <p class="text-sm text-gray-300 italic leading-relaxed">"${t.quote}"</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-fz-border">
+                      <div class="font-bold text-white text-sm">${t.name}</div>
+                      <div class="text-xs text-gray-400">${t.role}</div>
+                      <div class="text-xs text-fz-red font-semibold mt-1">${t.beforeAfter}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Newsletter Subscription Box -->
+            <div class="bg-gradient-to-r from-fz-surface via-fz-card to-fz-surface border border-fz-border rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+              <div class="max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-fz-red/15 text-fz-red text-xs font-bold uppercase tracking-widest">
+                  Weekly Training & Nutrition Dispatch
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase">Get Free Workout Blueprints & Club Offers</h2>
+                <p class="text-sm sm:text-base text-gray-400">
+                  Join 6,000+ subscribers receiving weekly strength tips, healthy recipes, and early-bird class invitations. Zero spam—unsubscribe anytime.
+                </p>
+                <form onsubmit="handleNewsletterSubmit(event)" class="mt-6 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+                  <label for="newsletter-email" class="sr-only">Email Address</label>
+                  <input id="newsletter-email" type="email" required placeholder="Enter your email address..."
+                         class="flex-1 px-4 py-3.5 rounded-xl bg-fz-black border border-fz-border focus:border-fz-red focus:outline-none text-sm text-white" />
+                  <button type="submit" class="px-6 py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-sm uppercase tracking-wider transition shrink-0">
+                    Subscribe Free
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (!input.value || !input.value.includes('@')) {
+        showToast('Please enter a valid email address.', 'error');
+        return;
+      }
+      showToast(`Subscribed ${input.value}! Welcome to the FitZone weekly fitness dispatch.`, 'success');
+      input.value = '';
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: ABOUT US
+    // -------------------------------------------------------------------------
+    function renderAboutPage() {
+      const zones = [
+        { title: 'Olympic Strength & Free-Weight Zone', desc: '8 power racks, calibrated competition plates, dumbbells up to 60 kg, and deadlift platforms.', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80' },
+        { title: '40m Functional Turf & CrossFit Arena', desc: 'Weighted prowler sleds, kettlebells, battle ropes, gymnastics rings, and plyo boxes.', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80' },
+        { title: 'Performance Cardio Deck', desc: 'Curved Woodway treadmills, Concept2 RowErgs, SkiErgs, StairMasters, and Assault AirBikes.', img: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=800&q=80' },
+        { title: 'Acoustic Mind-Body & Group Studio', desc: 'Sprung hardwood flooring, concert-grade audio, ambient lighting for Yoga, Zumba & Spinning.', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80' }
+      ];
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+          <!-- Header & Story -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-5">
+              <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Our Story & Mission</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase leading-tight">Built By Athletes, Welcoming To Every Beginner</h1>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Founded in 2018, FitZone Fitness Centre began with a clear conviction: commercial gyms shouldn't feel intimidating, overcrowded, or transactional. We set out to build a world-class training facility where beginners receive the exact same technical coaching as competitive athletes.
+              </p>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                <strong>Our Mission:</strong> To deliver accessible, evidence-based strength, conditioning, and recovery programs in an inclusive, spotless, and high-energy community environment.
+              </p>
+              <div class="grid grid-cols-2 gap-4 pt-2">
+                <div class="bg-fz-surface border border-fz-border rounded-xl p-4">
+                  <div class="text-fz-red font-bold text-sm uppercase">Our Vision</div>
+                  <p class="text-xs text-gray-400 mt-1">To be the city's benchmark for sustainable, injury-free lifelong fitness.</p>
+                </div>
+                <div class="bg-fz-surface border border-fz-border rounded-xl p-4">
+                  <div class="text-fz-red font-bold text-sm uppercase">Core Values</div>
+                  <p class="text-xs text-gray-400 mt-1">Integrity, Safety First, Inclusivity, and Measurable Progress.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-fz-border shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1000&q=80"
+                   onerror="this.src='${FALLBACK_IMG}'"
+                   alt="FitZone Fitness Centre interior overview" class="w-full h-80 sm:h-96 object-cover" />
+            </div>
+          </div>
+
+          <!-- Facilities, Amenities & Accessibility Grid -->
+          <div class="bg-fz-surface border border-fz-border rounded-3xl p-8 sm:p-10">
+            <h2 class="font-display text-3xl font-bold uppercase mb-6">Facility Amenities & Safety Standards</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-shower"></i></div>
+                <h3 class="font-bold text-white">Luxury Locker Rooms & Showers</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">RFID smart lockers, private rain-shower cubicles, complimentary fresh towels, hair dryers, and grooming stations.</p>
+              </div>
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-wheelchair"></i></div>
+                <h3 class="font-bold text-white">Full Wheelchair Accessibility</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">Dedicated high-speed elevator access, wide barrier-free gym aisles, adaptive cable stations, and accessible washrooms.</p>
+              </div>
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-square-parking"></i></div>
+                <h3 class="font-bold text-white">Ample Covered Parking</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">2 hours complimentary basement parking for 2-wheelers and 4-wheelers with EV charging bays available.</p>
+              </div>
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-heart-pulse"></i></div>
+                <h3 class="font-bold text-white">AED & First-Aid Safety</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">On-site Automated External Defibrillator (AED), trauma first-aid station, and 100% CPR/AED-certified floor staff.</p>
+              </div>
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                <h3 class="font-bold text-white">Hospital-Grade Hygiene & HVAC</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">HEPA-filtered fresh-air circulation, hourly equipment sanitization, and touchless hydration stations.</p>
+              </div>
+              <div class="bg-fz-card border border-fz-border rounded-xl p-5 space-y-2">
+                <div class="text-fz-red text-xl"><i class="fa-solid fa-blender"></i></div>
+                <h3 class="font-bold text-white">FitFuel Recovery Lounge</h3>
+                <p class="text-gray-400 text-xs leading-relaxed">Freshly blended whey/plant protein shakes, cold-pressed juices, and ergonomic co-working seating with high-speed Wi-Fi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workout Zones Photo Showcase -->
+          <div>
+            <h2 class="font-display text-3xl font-bold uppercase mb-6">Explore Our Training Zones</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${zones.map(z => `
+                <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden group">
+                  <div class="h-56 overflow-hidden">
+                    <img src="${z.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${z.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  </div>
+                  <div class="p-6">
+                    <h3 class="font-display text-xl font-bold uppercase text-white">${z.title}</h3>
+                    <p class="text-sm text-gray-400 mt-1.5">${z.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: MEMBERSHIP PLANS (Dynamic Calculator, Filters, Comparison Table)
+    // -------------------------------------------------------------------------
+    function renderMembershipsPage() {
+      const durationMultipliers = {
+        monthly: { label: 'Monthly (1 Mo)', months: 1, discount: 0 },
+        quarterly: { label: 'Quarterly (3 Mos)', months: 3, discount: 0.12 },
+        halfyearly: { label: 'Half-Yearly (6 Mos)', months: 6, discount: 0.20 },
+        annual: { label: 'Annual (12 Mos)', months: 12, discount: 0.30 }
+      };
+
+      const categoryModifiers = {
+        individual: { label: 'Individual (1 Person)', mult: 1.0, badge: 'Standard' },
+        student: { label: 'Student (Valid ID)', mult: 0.80, badge: '20% Student Off' },
+        couple: { label: 'Couple (2 Adults)', mult: 1.75, badge: 'Save ₹1,000+' },
+        family: { label: 'Family (Up to 4)', mult: 2.90, badge: 'Best Family Value' },
+        corporate: { label: 'Corporate Team', mult: 0.85, badge: '15% Corporate Perk' }
+      };
+
+      const dur = durationMultipliers[STATE.selectedDuration];
+      const cat = categoryModifiers[STATE.selectedCategory];
+
+      const baseTiers = [
+        {
+          name: 'Starter',
+          subtitle: 'Essential Gym & Cardio Floor',
+          baseMonthly: 1999,
+          joiningFee: STATE.selectedDuration === 'monthly' ? 499 : 0,
+          popular: false,
+          features: ['Full Gym & Cardio Deck Access (5 AM – 11 PM)', 'Initial BMI & Posture Consultation', 'Smart Locker & Shower Facilities', 'Member App & Progress Tracker']
+        },
+        {
+          name: 'Pro',
+          subtitle: 'Unlimited Group Classes + Gym',
+          baseMonthly: 2999,
+          joiningFee: 0,
+          popular: true,
+          features: ['Everything in Starter Tier', 'Unlimited Yoga, Zumba, HIIT, Aerobics & Spinning', '1 Personal Training Strategy Session', 'Custom 8-Week Workout & Macro Plan', 'Free Membership Freeze (Up to 21 Days/Yr)']
+        },
+        {
+          name: 'Elite',
+          subtitle: 'VIP Performance + Monthly PT',
+          baseMonthly: 4499,
+          joiningFee: 0,
+          popular: false,
+          features: ['Everything in Pro Tier + CrossFit WODs', '2 Personal Training Sessions Every Month', 'Monthly InBody & Nutrition Calibration', '2 Complimentary Guest Passes Monthly', 'Priority Class Waitlist & Towel Service']
+        }
+      ];
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+          <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Flexible & Transparent</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase">Membership Plans & Pricing</h1>
+            <p class="text-gray-400 text-sm sm:text-base">
+              Select your preferred billing cycle and membership category below. All prices display clear joining fees and 18% GST upfront—no surprises.
+            </p>
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 pt-2">
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                <i class="fa-solid fa-tag mr-1"></i> Promo Code: <strong>FITSTART20</strong> (Extra 20% Off)
+              </span>
+              <button onclick="openTrialModal()" class="px-3 py-1 rounded-lg bg-fz-red/15 border border-fz-red/40 text-fz-red text-xs font-semibold hover:bg-fz-red hover:text-white transition">
+                Or Book a Free 1-Day Trial Session →
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Duration & Category Selectors -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">1. Select Billing Duration</label>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+                ${Object.entries(durationMultipliers).map(([key, val]) => `
+                  <button onclick="STATE.selectedDuration='${key}'; renderCurrentPage()"
+                          class="py-3 px-4 rounded-xl border text-sm font-bold transition ${STATE.selectedDuration === key ? 'bg-fz-red border-fz-red text-white shadow-lg shadow-fz-red/20' : 'bg-fz-card border-fz-border text-gray-300 hover:border-gray-500'}">
+                    ${val.label}
+                    ${val.discount > 0 ? `<span class="block text-[11px] font-normal opacity-90">Save ${Math.round(val.discount * 100)}%</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">2. Select Membership Category</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                ${Object.entries(categoryModifiers).map(([key, val]) => `
+                  <button onclick="STATE.selectedCategory='${key}'; renderCurrentPage()"
+                          class="py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition ${STATE.selectedCategory === key ? 'bg-white text-fz-black border-white font-bold' : 'bg-fz-card border-fz-border text-gray-300 hover:border-gray-500'}">
+                    ${val.label}
+                    <span class="block text-[10px] ${STATE.selectedCategory === key ? 'text-fz-red font-bold' : 'text-gray-400'}">${val.badge}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            ${baseTiers.map(tier => {
+              const rawTotal = tier.baseMonthly * dur.months * cat.mult;
+              const discountedBase = Math.round(rawTotal * (1 - dur.discount));
+              const gst = Math.round((discountedBase + tier.joiningFee) * 0.18);
+              const grandTotal = discountedBase + tier.joiningFee + gst;
+              const planFullName = `${tier.name} (${dur.label} • ${cat.label})`;
+
+              return `
+                <div class="bg-fz-surface ${tier.popular ? 'border-2 border-fz-red shadow-2xl shadow-fz-red/15' : 'border border-fz-border'} rounded-2xl p-7 flex flex-col justify-between relative">
+                  ${tier.popular ? '<span class="absolute -top-3.5 right-6 bg-fz-red text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Best Value</span>' : ''}
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-widest ${tier.popular ? 'text-fz-red' : 'text-gray-400'}">${tier.subtitle}</div>
+                    <h2 class="font-display text-3xl font-bold uppercase mt-1">${tier.name} Plan</h2>
+
+                    <div class="mt-5 p-4 rounded-xl bg-fz-card border border-fz-border space-y-1.5">
+                      <div class="flex items-baseline justify-between">
+                        <span class="text-xs text-gray-400">Plan Subtotal (${dur.months} mo):</span>
+                        <span class="font-display text-3xl font-bold text-white">₹${discountedBase.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div class="flex justify-between text-xs text-gray-400">
+                        <span>One-Time Joining Fee:</span>
+                        <span>${tier.joiningFee === 0 ? '<span class="text-emerald-400 font-semibold">WAIVED (₹0)</span>' : '₹' + tier.joiningFee}</span>
+                      </div>
+                      <div class="flex justify-between text-xs text-gray-400">
+                        <span>GST (18%):</span>
+                        <span>₹${gst.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div class="border-t border-fz-border pt-1.5 flex justify-between text-sm font-bold text-white">
+                        <span>Total Payable:</span>
+                        <span class="text-fz-red">₹${grandTotal.toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+
+                    <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                      ${tier.features.map(f => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-fz-red mt-1"></i><span>${f}</span></li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="mt-8 space-y-2.5">
+                    <button onclick="openCheckoutModal('${planFullName.replace(/'/g, "\\'")}', ${discountedBase}, ${tier.joiningFee})"
+                            class="w-full py-3.5 rounded-xl ${tier.popular ? 'bg-fz-red hover:bg-fz-darkred text-white' : 'bg-white text-fz-black hover:bg-gray-200'} font-bold text-sm uppercase tracking-wider transition">
+                      Join Now
+                    </button>
+                    <p class="text-[11px] text-center text-gray-500">7-day cooling-off refund guarantee • Cancel anytime before renewal</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden">
+            <div class="p-6 border-b border-fz-border">
+              <h2 class="font-display text-2xl font-bold uppercase">Side-By-Side Tier Comparison</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-fz-card text-gray-300 uppercase text-xs">
+                  <tr>
+                    <th class="p-4">Feature / Benefit</th>
+                    <th class="p-4 text-center">Starter</th>
+                    <th class="p-4 text-center text-fz-red">Pro</th>
+                    <th class="p-4 text-center text-amber-400">Elite</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-fz-border text-gray-300">
+                  <tr><td class="p-4 font-medium">Strength & Cardio Floor Access</td><td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-400"></i></td><td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-400"></i></td><td class="p-4 text-center"><i class="fa-solid fa-check text-emerald-400"></i></td></tr>
+                  <tr><td class="p-4 font-medium">Group Classes (Yoga, Zumba, HIIT, Spinning)</td><td class="p-4 text-center text-gray-500">Pay-Per-Class</td><td class="p-4 text-center font-semibold text-white">Unlimited</td><td class="p-4 text-center font-semibold text-white">Unlimited + Priority</td></tr>
+                  <tr><td class="p-4 font-medium">CrossFit WOD & Olympic Lifting Sessions</td><td class="p-4 text-center"><i class="fa-solid fa-xmark text-gray-600"></i></td><td class="p-4 text-center">2 / Week</td><td class="p-4 text-center font-semibold text-white">Unlimited</td></tr>
+                  <tr><td class="p-4 font-medium">1-on-1 Personal Training Sessions</td><td class="p-4 text-center"><i class="fa-solid fa-xmark text-gray-600"></i></td><td class="p-4 text-center">1 Intro Session</td><td class="p-4 text-center font-semibold text-white">2 Sessions / Month</td></tr>
+                  <tr><td class="p-4 font-medium">Membership Freeze / Travel Pause</td><td class="p-4 text-center"><i class="fa-solid fa-xmark text-gray-600"></i></td><td class="p-4 text-center">Up to 21 Days</td><td class="p-4 text-center">Up to 45 Days</td></tr>
+                  <tr><td class="p-4 font-medium">Cancellation & Refund Terms</td><td class="p-4 text-center text-xs">7-Day Full Refund</td><td class="p-4 text-center text-xs">7-Day Full + Pro-Rata Freeze</td><td class="p-4 text-center text-xs">7-Day Full + Transferable</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: CLASSES & WEEKLY SCHEDULE
+    // -------------------------------------------------------------------------
+    function renderClassesPage() {
+      const f = STATE.classFilters;
+      const filteredClasses = STATE.classes.filter(c => {
+        if (f.type !== 'All' && c.type !== f.type) return false;
+        if (f.trainer !== 'All' && c.trainer !== f.trainer) return false;
+        if (f.day !== 'All' && c.day !== f.day) return false;
+        if (f.difficulty !== 'All' && c.difficulty !== f.difficulty) return false;
+        return true;
+      });
+
+      const userBookedIds = STATE.currentUser ? STATE.currentUser.bookedClasses : [];
+      const types = ['All', 'Yoga', 'Zumba', 'Aerobics', 'Strength Training', 'Cardio', 'HIIT', 'CrossFit', 'Spinning'];
+      const days = ['All', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced'];
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-fz-red font-bold uppercase tracking-widest text-xs">80+ Weekly Sessions</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Classes & Weekly Timetable</h1>
+              <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
+                Reserve your spot online up to 7 days in advance. Full classes automatically offer instant one-click Waiting-List registration.
+              </p>
+            </div>
+            <button onclick="navigateTo('trainers')" class="px-5 py-3 rounded-xl bg-fz-surface border border-fz-border hover:border-fz-red text-sm font-semibold text-white transition self-start">
+              Book 1-on-1 Personal Training →
+            </button>
+          </div>
+
+          <!-- Multi-Criteria Filter Bar -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div>
+              <label class="block text-xs text-gray-400 font-semibold mb-1.5">Class Type</label>
+              <select onchange="STATE.classFilters.type=this.value; renderCurrentPage()" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-sm text-white focus:border-fz-red focus:outline-none">
+                ${types.map(t => `<option value="${t}" ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 font-semibold mb-1.5">Trainer</label>
+              <select onchange="STATE.classFilters.trainer=this.value; renderCurrentPage()" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-sm text-white focus:border-fz-red focus:outline-none">
+                <option value="All">All Trainers</option>
+                ${STATE.trainers.map(tr => `<option value="${tr.name}" ${f.trainer === tr.name ? 'selected' : ''}>${tr.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 font-semibold mb-1.5">Day / Schedule</label>
+              <select onchange="STATE.classFilters.day=this.value; renderCurrentPage()" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-sm text-white focus:border-fz-red focus:outline-none">
+                ${days.map(d => `<option value="${d}" ${f.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 font-semibold mb-1.5">Difficulty Level</label>
+              <select onchange="STATE.classFilters.difficulty=this.value; renderCurrentPage()" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-sm text-white focus:border-fz-red focus:outline-none">
+                ${difficulties.map(df => `<option value="${df}" ${f.difficulty === df ? 'selected' : ''}>${df}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="STATE.classFilters={type:'All',trainer:'All',day:'All',difficulty:'All'}; renderCurrentPage()"
+                      class="w-full py-2.5 px-4 rounded-xl bg-fz-card hover:bg-fz-border border border-fz-border text-xs font-bold uppercase tracking-wider text-gray-300 transition">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Class Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${filteredClasses.length === 0 ? `
+              <div class="col-span-full bg-fz-surface border border-fz-border rounded-2xl p-10 text-center">
+                <p class="text-gray-400">No classes match your exact filter combination. Try resetting filters to view all sessions.</p>
+              </div>
+            ` : filteredClasses.map(c => {
+              const spotsLeft = Math.max(0, c.capacity - c.booked);
+              const isBooked = userBookedIds.includes(c.id);
+              const diffColor = c.difficulty === 'Beginner' ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' :
+                                c.difficulty === 'Intermediate' ? 'text-amber-400 bg-amber-500/10 border-amber-500/30' :
+                                'text-fz-red bg-fz-red/10 border-fz-red/30';
+
+              return `
+                <div class="bg-fz-surface border border-fz-border hover:border-fz-red/60 rounded-2xl p-6 flex flex-col justify-between transition">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-fz-card border border-fz-border text-xs font-bold text-white uppercase tracking-wider">${c.type}</span>
+                      <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${diffColor}">${c.difficulty}</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-bold uppercase text-white">${c.name}</h3>
+                    <div class="text-xs text-gray-400 mt-1 flex items-center gap-2">
+                      <i class="fa-solid fa-user-tie text-fz-red"></i> Coach: <span class="text-gray-200 font-medium">${c.trainer}</span>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-2 gap-2.5 text-xs bg-fz-card p-3.5 rounded-xl border border-fz-border">
+                      <div><span class="text-gray-400 block">Day & Time</span><strong class="text-white">${c.day}, ${c.time}</strong></div>
+                      <div><span class="text-gray-400 block">Duration</span><strong class="text-white">${c.duration}</strong></div>
+                      <div><span class="text-gray-400 block">Capacity</span><strong class="text-white">${c.booked} / ${c.capacity} Filled</strong></div>
+                      <div>
+                        <span class="text-gray-400 block">Availability</span>
+                        ${spotsLeft > 0
+                          ? `<strong class="text-emerald-400">${spotsLeft} Spaces Open</strong>`
+                          : `<strong class="text-amber-400">Full (Waitlist: ${c.waitlist})</strong>`}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-6">
+                    ${isBooked ? `
+                      <button onclick="toggleClassBooking('${c.id}')" class="w-full py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/50 text-emerald-400 hover:bg-fz-red hover:text-white hover:border-fz-red font-bold text-xs uppercase tracking-wider transition">
+                        <i class="fa-solid fa-check-circle mr-1"></i> Booked (Click to Cancel)
+                      </button>
+                    ` : spotsLeft > 0 ? `
+                      <button onclick="toggleClassBooking('${c.id}')" class="w-full py-3 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-xs uppercase tracking-wider transition">
+                        Book Class Spot
+                      </button>
+                    ` : `
+                      <button onclick="joinWaitlist('${c.id}')" class="w-full py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-fz-black border border-amber-500/40 font-bold text-xs uppercase tracking-wider transition">
+                        Join Waiting List
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleClassBooking(classId) {
+      if (!STATE.currentUser) {
+        demoMemberLogin(true);
+      }
+      const cls = STATE.classes.find(c => c.id === classId);
+      if (!cls) return;
+
+      const idx = STATE.currentUser.bookedClasses.indexOf(classId);
+      if (idx > -1) {
+        STATE.currentUser.bookedClasses.splice(idx, 1);
+        cls.booked = Math.max(0, cls.booked - 1);
+        showToast(`Cancelled booking for ${cls.name} (${cls.day} ${cls.time}).`, 'info');
+      } else {
+        if (cls.booked < cls.capacity) {
+          STATE.currentUser.bookedClasses.push(classId);
+          cls.booked += 1;
+          showToast(`Spot confirmed for ${cls.name} on ${cls.day} at ${cls.time}!`, 'success');
+        }
+      }
+      renderCurrentPage();
+    }
+
+    function joinWaitlist(classId) {
+      const cls = STATE.classes.find(c => c.id === classId);
+      if (!cls) return;
+      cls.waitlist += 1;
+      showToast(`Added to Priority Waiting List (#${cls.waitlist}) for ${cls.name}. We will notify you via SMS/Email if a spot opens!`, 'info');
+      renderCurrentPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 5: TRAINERS
+    // -------------------------------------------------------------------------
+    function renderTrainersPage() {
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+          <div class="max-w-3xl">
+            <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Elite Coaching Roster</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Meet Our Certified Trainers</h1>
+            <p class="text-gray-400 text-sm sm:text-base mt-2">
+              Every FitZone coach brings accredited exercise science qualifications, hands-on athletic experience, and a commitment to safe, sustainable progress.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            ${STATE.trainers.map(t => `
+              <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+                <div class="sm:w-2/5 h-72 sm:h-auto shrink-0 relative">
+                  <img src="${t.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${t.name} - ${t.role}" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-3 left-3 bg-fz-black/85 backdrop-blur px-3 py-1 rounded-lg text-xs font-bold text-white border border-fz-border">
+                    ${t.experience}+ Yrs Exp
+                  </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-fz-red">${t.role}</div>
+                    <h2 class="font-display text-2xl font-bold uppercase text-white mt-0.5">${t.name}</h2>
+                    <p class="text-xs text-gray-400 mt-1">${t.qualifications}</p>
+
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                      ${t.certifications.map(cert => `<span class="px-2 py-0.5 rounded bg-fz-card border border-fz-border text-[11px] text-gray-300">${cert}</span>`).join('')}
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-gray-300 mt-3 leading-relaxed">${t.bio}</p>
+
+                    <div class="mt-3 text-xs text-gray-400 space-y-1">
+                      <div><strong class="text-gray-200">Specialisations:</strong> ${t.specialisations.join(', ')}</div>
+                      <div><strong class="text-gray-200">Availability:</strong> ${t.availability}</div>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-fz-border flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] text-gray-400 block">1-on-1 PT Session</span>
+                      <span class="font-display text-xl font-bold text-white">₹${t.rate}</span>
+                    </div>
+                    <button onclick="openPTBookingModal('${t.id}')" class="px-4 py-2.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-xs uppercase tracking-wider transition">
+                      Book Consultation / PT
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openPTBookingModal(trainerId) {
+      const t = STATE.trainers.find(tr => tr.id === trainerId);
+      if (!t) return;
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-fz-border pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-fz-red">Personal Training & Consultation</span>
+              <h3 class="font-display text-2xl font-bold uppercase">Book With ${t.name}</h3>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form onsubmit="submitPTBooking(event, '${t.id}')" class="space-y-4 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Session Type</label>
+              <select id="pt-session-type" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                <option value="PT">1-on-1 Personal Training Session (60 min) — ₹${t.rate}</option>
+                <option value="Consult">Free 30-Min Fitness Goal Consultation — ₹0 (Members)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Preferred Date</label>
+                <input type="date" required value="2026-12-05" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Preferred Time Slot</label>
+                <select class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                  <option>07:00 AM – 08:00 AM</option>
+                  <option>10:00 AM – 11:00 AM</option>
+                  <option>05:30 PM – 06:30 PM</option>
+                  <option>07:00 PM – 08:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Your Primary Goal / Injury Notes</label>
+              <textarea rows="2" placeholder="E.g., Fat loss, lower-back mobility, barbell squat mechanics..." class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white"></textarea>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-fz-border text-gray-300">Cancel</button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase tracking-wider">Proceed</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitPTBooking(e, trainerId) {
+      e.preventDefault();
+      const t = STATE.trainers.find(tr => tr.id === trainerId);
+      const type = document.getElementById('pt-session-type').value;
+      closeModal();
+      if (type === 'PT') {
+        openCheckoutModal(`1-on-1 PT Session (${t.name})`, t.rate, 0);
+      } else {
+        showToast(`Free 30-min consultation booked with ${t.name}! Confirmation sent to your email.`, 'success');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 6: MEMBER REGISTRATION, LOGIN & FULL DASHBOARD
+    // -------------------------------------------------------------------------
+    function renderMemberPage() {
+      if (!STATE.currentUser) {
+        return `
+          <div class="animate-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="bg-fz-surface border border-fz-border rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-2xl">
+              <!-- Left Login Form -->
+              <div class="p-8 sm:p-10 space-y-6 border-b lg:border-b-0 lg:border-r border-fz-border">
+                <div>
+                  <span class="text-fz-red font-bold uppercase tracking-widest text-xs">SSL Encrypted Portal</span>
+                  <h1 class="font-display text-3xl font-bold uppercase mt-1">Member Sign In</h1>
+                  <p class="text-xs text-gray-400 mt-1">Access your booked classes, attendance streaks, workout plans, and digital invoices.</p>
+                </div>
+
+                <form onsubmit="handleMemberLogin(event)" class="space-y-4 text-sm">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Email Address</label>
+                    <input id="login-email" type="email" required value="rohan.k@example.com" class="w-full px-4 py-3 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <label class="text-xs font-semibold text-gray-300">Password</label>
+                      <button type="button" onclick="openForgotPasswordModal()" class="text-xs text-fz-red hover:underline">Forgot Password?</button>
+                    </div>
+                    <input id="login-password" type="password" required value="FitZone@2026" class="w-full px-4 py-3 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                  </div>
+                  <button type="submit" class="w-full py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase tracking-wider transition">
+                    Sign In to Dashboard
+                  </button>
+                </form>
+
+                <div class="pt-3 border-t border-fz-border">
+                  <button onclick="demoMemberLogin()" class="w-full py-3 rounded-xl bg-fz-card hover:bg-fz-border border border-fz-border text-xs font-bold uppercase tracking-wider text-emerald-400 transition">
+                    <i class="fa-solid fa-bolt mr-1"></i> One-Click Instant Demo Member Login
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Registration Form -->
+              <div class="p-8 sm:p-10 space-y-5 bg-fz-card/40">
+                <div>
+                  <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs">New Member Registration</span>
+                  <h2 class="font-display text-3xl font-bold uppercase mt-1">Create FitZone Account</h2>
+                </div>
+
+                <form onsubmit="handleMemberRegister(event)" class="space-y-3.5 text-sm">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name</label>
+                    <input id="reg-name" type="text" required placeholder="e.g., Aakash Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold text-gray-300 mb-1">Email (Verification Sent)</label>
+                      <input id="reg-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-gray-300 mb-1">Mobile Number</label>
+                      <input id="reg-phone" type="tel" required placeholder="+91 98765 00000" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Create Strong Password</label>
+                    <input id="reg-pass" type="password" required minlength="8" placeholder="Min. 8 characters with number & symbol" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white focus:border-fz-red focus:outline-none" />
+                  </div>
+                  <label class="flex items-start gap-2.5 text-xs text-gray-400 pt-1 cursor-pointer">
+                    <input type="checkbox" required class="mt-0.5 accent-fz-red" />
+                    <span>I confirm my <button type="button" onclick="openLegalModal('health')" class="text-fz-red underline">Health Declaration</button> & <button type="button" onclick="openLegalModal('waiver')" class="text-fz-red underline">Liability Waiver</button>, and agree to email verification.</span>
+                  </label>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-white text-fz-black hover:bg-gray-200 font-bold uppercase tracking-wider transition">
+                    Register & Verify Email
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // LOGGED-IN MEMBER DASHBOARD
+      const u = STATE.currentUser;
+      const myClasses = STATE.classes.filter(c => u.bookedClasses.includes(c.id));
+      const myPayments = STATE.payments.filter(p => p.member === u.name || u.id === 'M-1042');
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <!-- Welcome Header -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-fz-red flex items-center justify-center font-display text-2xl font-bold text-white">
+                ${u.name.charAt(0)}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Email Verified</span>
+                  <span class="text-xs text-gray-500">• ID: ${u.id}</span>
+                </div>
+                <h1 class="font-display text-3xl font-bold uppercase">Welcome Back, ${u.name}</h1>
+                <p class="text-xs text-gray-400">${u.email} • ${u.phone}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="openCheckoutModal('Pro Annual Renewal', 15999, 0)" class="px-4 py-2.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-xs font-bold uppercase tracking-wider text-white transition">
+                Renew Membership
+              </button>
+              <button onclick="logoutMember()" class="px-4 py-2.5 rounded-xl bg-fz-card border border-fz-border hover:border-gray-500 text-xs font-semibold text-gray-300 transition">
+                Sign Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Status Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+              <span class="text-xs text-gray-400 uppercase font-semibold">Membership Status</span>
+              <div class="text-xl font-bold text-emerald-400 mt-1">${u.status}</div>
+              <div class="text-xs text-gray-300 mt-1">${u.plan}</div>
+              <div class="text-[11px] text-gray-500 mt-0.5">Valid until ${u.expiry}</div>
+            </div>
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+              <span class="text-xs text-gray-400 uppercase font-semibold">Monthly Attendance</span>
+              <div class="font-display text-3xl font-bold text-white mt-1">${u.attendance} <span class="text-sm font-sans font-normal text-gray-400">Check-ins</span></div>
+              <div class="text-xs text-emerald-400 mt-1"><i class="fa-solid fa-fire mr-1"></i> 4-Week Active Streak</div>
+            </div>
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+              <span class="text-xs text-gray-400 uppercase font-semibold">Upcoming Booked Classes</span>
+              <div class="font-display text-3xl font-bold text-white mt-1">${myClasses.length}</div>
+              <button onclick="navigateTo('classes')" class="text-xs text-fz-red hover:underline mt-1">+ Book Another Class</button>
+            </div>
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+              <span class="text-xs text-gray-400 uppercase font-semibold">Notifications</span>
+              <div class="text-xs text-gray-200 mt-2 space-y-1.5">
+                <div class="p-2 rounded-lg bg-fz-card border border-fz-border">
+                  <i class="fa-solid fa-bell text-fz-red mr-1"></i> InBody progress scan due this Friday.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Booked Classes & Workout Plan -->
+            <div class="lg:col-span-2 space-y-6">
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-display text-2xl font-bold uppercase">My Booked Classes</h2>
+                  <button onclick="navigateTo('classes')" class="text-xs text-fz-red font-bold uppercase hover:underline">Browse Schedule</button>
+                </div>
+                ${myClasses.length === 0 ? `<p class="text-sm text-gray-400">You have no upcoming booked classes.</p>` : `
+                  <div class="space-y-3">
+                    ${myClasses.map(c => `
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-fz-card border border-fz-border">
+                        <div>
+                          <div class="font-bold text-white">${c.name} <span class="text-xs text-fz-red">(${c.type})</span></div>
+                          <div class="text-xs text-gray-400">${c.day} at ${c.time} • Coach ${c.trainer}</div>
+                        </div>
+                        <button onclick="toggleClassBooking('${c.id}')" class="px-3.5 py-2 rounded-lg border border-fz-border hover:border-fz-red text-xs text-gray-300 hover:text-fz-red transition self-start">
+                          Cancel Booking
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+
+              <!-- Assigned Workout Plan -->
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6">
+                <h2 class="font-display text-2xl font-bold uppercase mb-3">Assigned 4-Day Strength & Conditioning Split</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border">
+                    <div class="text-fz-red font-bold uppercase">Day 1: Upper Push & Core</div>
+                    <p class="text-gray-300 mt-1">Bench Press 4×8 • Overhead Press 3×10 • Incline DB Fly 3×12 • Hanging Leg Raises 3×15</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border">
+                    <div class="text-fz-red font-bold uppercase">Day 2: Lower Body Strength</div>
+                    <p class="text-gray-300 mt-1">Back Squat 4×6 • Romanian Deadlift 3×10 • Walking Lunges 3×12/leg • Calf Raises 4×15</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border">
+                    <div class="text-fz-red font-bold uppercase">Day 3: Upper Pull & Posture</div>
+                    <p class="text-gray-300 mt-1">Weighted Pull-Ups 4×6 • Barbell Row 4×8 • Face Pulls 3×15 • Hammer Curls 3×12</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border">
+                    <div class="text-fz-red font-bold uppercase">Day 4: Metabolic HIIT & Mobility</div>
+                    <p class="text-gray-300 mt-1">Assault Bike 8×30s Sprints • Sled Push 6×20m • 15-Min Thoracic & Hip Mobility</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Management & Payment History -->
+            <div class="space-y-6">
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6">
+                <h2 class="font-display text-xl font-bold uppercase mb-4">Payment History & Invoices</h2>
+                <div class="space-y-3">
+                  ${myPayments.map(p => `
+                    <div class="p-3.5 rounded-xl bg-fz-card border border-fz-border text-xs space-y-1">
+                      <div class="flex justify-between font-bold text-white">
+                        <span>${p.item}</span>
+                        <span class="text-emerald-400">₹${p.amount.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div class="flex justify-between text-gray-400">
+                        <span>${p.id} • ${p.date}</span>
+                        <button onclick="viewInvoiceModal('${p.id}')" class="text-fz-red hover:underline font-semibold">View Invoice</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6">
+                <h2 class="font-display text-xl font-bold uppercase mb-4">Profile & Security</h2>
+                <form onsubmit="updateMemberProfile(event)" class="space-y-3 text-xs">
+                  <div>
+                    <label class="block text-gray-400 mb-1">Full Name</label>
+                    <input id="prof-name" type="text" value="${u.name}" class="w-full px-3 py-2 rounded-lg bg-fz-card border border-fz-border text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-gray-400 mb-1">Phone Number</label>
+                    <input id="prof-phone" type="tel" value="${u.phone}" class="w-full px-3 py-2 rounded-lg bg-fz-card border border-fz-border text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-gray-400 mb-1">Update Password (Optional)</label>
+                    <input type="password" placeholder="••••••••" class="w-full px-3 py-2 rounded-lg bg-fz-card border border-fz-border text-white" />
+                  </div>
+                  <button type="submit" class="w-full py-2.5 rounded-lg bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase tracking-wider transition">
+                    Save Changes
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function demoMemberLogin(silent = false) {
+      STATE.currentUser = STATE.members[0];
+      document.getElementById('header-member-label').textContent = STATE.currentUser.name.split(' ')[0];
+      if (!silent) {
+        showToast(`Signed in as ${STATE.currentUser.name} (Pro Annual Member).`, 'success');
+        renderCurrentPage();
+      }
+    }
+
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const found = STATE.members.find(m => m.email.toLowerCase() === email) || STATE.members[0];
+      STATE.currentUser = found;
+      document.getElementById('header-member-label').textContent = found.name.split(' ')[0];
+      showToast(`Welcome back, ${found.name}!`, 'success');
+      renderCurrentPage();
+    }
+
+    function handleMemberRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const newMember = {
+        id: 'M-' + Math.floor(1050 + Math.random() * 899),
+        name,
+        email,
+        phone,
+        plan: 'Free Trial / Basic Profile',
+        status: 'Active',
+        expiry: '2027-12-01',
+        attendance: 1,
+        bookedClasses: []
+      };
+      STATE.members.push(newMember);
+      STATE.currentUser = newMember;
+      document.getElementById('header-member-label').textContent = name.split(' ')[0];
+      showToast(`Account created & verification link confirmed for ${email}!`, 'success');
+      renderCurrentPage();
+    }
+
+    function logoutMember() {
+      STATE.currentUser = null;
+      document.getElementById('header-member-label').textContent = 'Member Login';
+      showToast('You have been securely signed out.', 'info');
+      renderCurrentPage();
+    }
+
+    function updateMemberProfile(e) {
+      e.preventDefault();
+      if (!STATE.currentUser) return;
+      STATE.currentUser.name = document.getElementById('prof-name').value.trim();
+      STATE.currentUser.phone = document.getElementById('prof-phone').value.trim();
+      document.getElementById('header-member-label').textContent = STATE.currentUser.name.split(' ')[0];
+      showToast('Member profile & security settings updated!', 'success');
+      renderCurrentPage();
+    }
+
+    function openForgotPasswordModal() {
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex justify-between items-center border-b border-fz-border pb-3">
+            <h3 class="font-display text-2xl font-bold uppercase">Reset Account Password</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <p class="text-xs text-gray-400">Enter your registered FitZone email address. We will dispatch an encrypted one-time password reset link.</p>
+          <form onsubmit="event.preventDefault(); closeModal(); showToast('Password reset link sent to your inbox!', 'success');" class="space-y-4">
+            <input type="email" required placeholder="member@example.com" class="w-full px-4 py-3 rounded-xl bg-fz-card border border-fz-border text-sm text-white" />
+            <button type="submit" class="w-full py-3 rounded-xl bg-fz-red text-white font-bold text-xs uppercase tracking-wider">Send Reset Link</button>
+          </form>
+        </div>
+      `, 'max-w-md');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 7: FITNESS TOOLS (BMI, Calorie/Macro, Goal Tracker, Progress Log)
+    // -------------------------------------------------------------------------
+    function renderToolsPage() {
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+          <!-- Prominent Medical Disclaimer Banner -->
+          <div class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-400 text-xl mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-amber-100 leading-relaxed">
+              <strong>General Fitness Guidance Notice:</strong> All calculators, calorie estimates, workout routines, and nutrition templates on this page are provided for general educational and fitness guidance only and <strong>do not constitute medical advice</strong>. Consult a qualified physician before beginning any new exercise or nutrition program.
+            </div>
+          </div>
+
+          <div>
+            <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Interactive Wellness Suite</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Fitness & Nutrition Tools</h1>
+          </div>
+
+          <!-- ROW 1: BMI CALCULATOR & CALORIE CALCULATOR -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- BMI Calculator -->
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl font-bold uppercase"><i class="fa-solid fa-weight-scale text-fz-red mr-2"></i>BMI Calculator</h2>
+                <span class="text-xs text-gray-400">Metric (kg / cm)</span>
+              </div>
+              <form onsubmit="calculateBMI(event)" class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Weight (kg)</label>
+                  <input id="bmi-weight" type="number" step="0.1" required value="75" min="25" max="300" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Height (cm)</label>
+                  <input id="bmi-height" type="number" step="0.5" required value="175" min="100" max="250" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                </div>
+                <button type="submit" class="col-span-2 py-3 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase text-xs tracking-wider transition">
+                  Calculate BMI
+                </button>
+              </form>
+              <div id="bmi-result" class="p-4 rounded-xl bg-fz-card border border-fz-border flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-gray-400 block">Your Calculated BMI</span>
+                  <span class="font-display text-3xl font-bold text-white">24.5</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold">
+                  Healthy Weight Range (18.5 – 24.9)
+                </span>
+              </div>
+            </div>
+
+            <!-- Calorie & Macro Calculator -->
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-display text-2xl font-bold uppercase"><i class="fa-solid fa-fire-flame-curved text-fz-red mr-2"></i>Daily Calorie & Macro Estimator</h2>
+              <form onsubmit="calculateCalories(event)" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Gender</label>
+                  <select id="cal-gender" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Age (yrs)</label>
+                  <input id="cal-age" type="number" value="28" min="16" max="90" required class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Weight (kg)</label>
+                  <input id="cal-weight" type="number" value="75" min="30" max="250" required class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Height (cm)</label>
+                  <input id="cal-height" type="number" value="175" min="110" max="240" required class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Activity Level</label>
+                  <select id="cal-activity" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                    <option value="1.375">Light (1–2x/wk)</option>
+                    <option value="1.55" selected>Moderate (3–5x/wk)</option>
+                    <option value="1.725">High (6–7x/wk)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Goal</label>
+                  <select id="cal-goal" class="w-full px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                    <option value="-400">Fat Loss (-400 kcal)</option>
+                    <option value="0" selected>Maintenance</option>
+                    <option value="300">Lean Muscle (+300 kcal)</option>
+                  </select>
+                </div>
+                <button type="submit" class="col-span-2 sm:col-span-3 py-3 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase text-xs tracking-wider transition">
+                  Estimate Daily Calories & Macros
+                </button>
+              </form>
+              <div id="cal-result" class="p-4 rounded-xl bg-fz-card border border-fz-border grid grid-cols-4 gap-2 text-center">
+                <div><span class="text-[11px] text-gray-400 block">Target</span><strong class="font-display text-xl text-fz-red">2,670 kcal</strong></div>
+                <div><span class="text-[11px] text-gray-400 block">Protein</span><strong class="font-display text-xl text-white">165g</strong></div>
+                <div><span class="text-[11px] text-gray-400 block">Carbs</span><strong class="font-display text-xl text-white">315g</strong></div>
+                <div><span class="text-[11px] text-gray-400 block">Fats</span><strong class="font-display text-xl text-white">83g</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 2: PERSONAL GOAL TRACKER & BODY MEASUREMENT PROGRESS LOG -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Personal Fitness Goal Tracker -->
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-display text-2xl font-bold uppercase"><i class="fa-solid fa-bullseye text-fz-red mr-2"></i>Personal Fitness-Goal Tracker</h2>
+              <form onsubmit="addFitnessGoal(event)" class="flex flex-col sm:flex-row gap-2.5 text-xs">
+                <input id="goal-title" type="text" required placeholder="New goal (e.g., Run 5K under 25 mins)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <input id="goal-target" type="number" required placeholder="Target" class="w-24 px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <input id="goal-unit" type="text" required placeholder="Unit (kg/reps)" class="w-28 px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-fz-red text-white font-bold uppercase">Add</button>
+              </form>
+              <div class="space-y-3">
+                ${STATE.goals.map(g => {
+                  const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+                  return `
+                    <div class="p-4 rounded-xl bg-fz-card border border-fz-border space-y-2">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-white ${g.completed ? 'line-through text-gray-400' : ''}">${g.title}</span>
+                        <span class="text-fz-red font-bold">${g.current} / ${g.target} ${g.unit} (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-fz-black overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-fz-red to-emerald-400 transition-all" style="width:${pct}%"></div>
+                      </div>
+                      <div class="flex justify-end gap-2 pt-1">
+                        <button onclick="incrementGoal(${g.id})" class="text-[11px] px-2.5 py-1 rounded bg-fz-surface border border-fz-border hover:border-emerald-400 text-gray-300">+ Update Progress</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Body Measurements & Milestones Tracker -->
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-display text-2xl font-bold uppercase"><i class="fa-solid fa-chart-line text-fz-red mr-2"></i>Weight & Measurement Milestones</h2>
+              <form onsubmit="addProgressLog(event)" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                <input id="prog-weight" type="number" step="0.1" required placeholder="Weight (kg)" class="px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <input id="prog-waist" type="number" step="0.5" required placeholder="Waist (cm)" class="px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <input id="prog-chest" type="number" step="0.5" required placeholder="Chest (cm)" class="px-3 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                <button type="submit" class="py-2.5 rounded-xl bg-white text-fz-black font-bold uppercase">Log Entry</button>
+              </form>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-fz-card text-gray-400 uppercase">
+                    <tr><th class="p-2.5">Date</th><th class="p-2.5">Weight</th><th class="p-2.5">Waist</th><th class="p-2.5">Chest</th><th class="p-2.5">Milestone</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-fz-border text-gray-200">
+                    ${STATE.progressLogs.map(l => `
+                      <tr>
+                        <td class="p-2.5">${l.date}</td>
+                        <td class="p-2.5 font-bold">${l.weight} kg</td>
+                        <td class="p-2.5">${l.waist} cm</td>
+                        <td class="p-2.5">${l.chest} cm</td>
+                        <td class="p-2.5 text-emerald-400">${l.milestone}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 3: WORKOUT & NUTRITION PLAN TEMPLATES -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8">
+            <h2 class="font-display text-2xl font-bold uppercase mb-5">Sample Workout & Balanced Nutrition Blueprints</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              <div class="p-5 rounded-xl bg-fz-card border border-fz-border space-y-2">
+                <span class="text-xs font-bold uppercase text-fz-red">Fat Loss & Conditioning</span>
+                <h3 class="font-bold text-white text-base">3x Full-Body Strength + 2x HIIT</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">Focus on compound supersets, 8,000–10,000 daily steps, high-protein meals (1.8g/kg bodyweight), and 3L daily water intake.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-fz-card border border-fz-border space-y-2">
+                <span class="text-xs font-bold uppercase text-emerald-400">Lean Hypertrophy</span>
+                <h3 class="font-bold text-white text-base">4x Upper/Lower Progressive Split</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">8–12 rep hypertrophy sets with 90s rest, +250–300 kcal modest surplus, complex carbs pre/post-workout, and 8 hours sleep.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-fz-card border border-fz-border space-y-2">
+                <span class="text-xs font-bold uppercase text-amber-400">Endurance & Mobility</span>
+                <h3 class="font-bold text-white text-base">2x Spinning + 2x Yoga + 1x Core</h3>
+                <p class="text-xs text-gray-400 leading-relaxed">Zone-2 aerobic base building paired with Ashtanga mobility, electrolyte replenishment, and anti-inflammatory whole foods.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateBMI(e) {
+      e.preventDefault();
+      const w = parseFloat(document.getElementById('bmi-weight').value);
+      const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+      const bmi = (w / (h * h)).toFixed(1);
+      let cat = 'Healthy Weight Range (18.5 – 24.9)';
+      let badgeClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+      if (bmi < 18.5) { cat = 'Underweight (< 18.5)'; badgeClass = 'bg-amber-500/15 text-amber-400 border-amber-500/30'; }
+      else if (bmi >= 25 && bmi < 30) { cat = 'Overweight Range (25.0 – 29.9)'; badgeClass = 'bg-amber-500/15 text-amber-400 border-amber-500/30'; }
+      else if (bmi >= 30) { cat = 'Obese Range (≥ 30.0)'; badgeClass = 'bg-fz-red/15 text-fz-red border-fz-red/30'; }
+
+      document.getElementById('bmi-result').innerHTML = `
+        <div>
+          <span class="text-xs text-gray-400 block">Your Calculated BMI</span>
+          <span class="font-display text-3xl font-bold text-white">${bmi}</span>
+        </div>
+        <span class="px-3 py-1 rounded-full border text-xs font-bold ${badgeClass}">${cat}</span>
+      `;
+    }
+
+    function calculateCalories(e) {
+      e.preventDefault();
+      const gender = document.getElementById('cal-gender').value;
+      const age = parseFloat(document.getElementById('cal-age').value);
+      const w = parseFloat(document.getElementById('cal-weight').value);
+      const h = parseFloat(document.getElementById('cal-height').value);
+      const act = parseFloat(document.getElementById('cal-activity').value);
+      const goalAdj = parseFloat(document.getElementById('cal-goal').value);
+
+      const bmr = gender === 'male' ? (10 * w + 6.25 * h - 5 * age + 5) : (10 * w + 6.25 * h - 5 * age - 161);
+      const target = Math.max(1200, Math.round(bmr * act + goalAdj));
+      const protein = Math.round(w * 2.0);
+      const fats = Math.round((target * 0.28) / 9);
+      const carbs = Math.max(50, Math.round((target - (protein * 4 + fats * 9)) / 4));
+
+      document.getElementById('cal-result').innerHTML = `
+        <div><span class="text-[11px] text-gray-400 block">Target</span><strong class="font-display text-xl text-fz-red">${target.toLocaleString()} kcal</strong></div>
+        <div><span class="text-[11px] text-gray-400 block">Protein</span><strong class="font-display text-xl text-white">${protein}g</strong></div>
+        <div><span class="text-[11px] text-gray-400 block">Carbs</span><strong class="font-display text-xl text-white">${carbs}g</strong></div>
+        <div><span class="text-[11px] text-gray-400 block">Fats</span><strong class="font-display text-xl text-white">${fats}g</strong></div>
+      `;
+    }
+
+    function addFitnessGoal(e) {
+      e.preventDefault();
+      const title = document.getElementById('goal-title').value.trim();
+      const target = parseFloat(document.getElementById('goal-target').value);
+      const unit = document.getElementById('goal-unit').value.trim();
+      STATE.goals.unshift({ id: Date.now(), title, current: 0, target, unit, completed: false });
+      showToast('New fitness goal added to your tracker!', 'success');
+      renderCurrentPage();
+    }
+
+    function incrementGoal(id) {
+      const g = STATE.goals.find(item => item.id === id);
+      if (!g) return;
+      g.current = Math.min(g.target, Number((g.current + g.target * 0.2).toFixed(1)));
+      if (g.current >= g.target) g.completed = true;
+      renderCurrentPage();
+    }
+
+    function addProgressLog(e) {
+      e.preventDefault();
+      const weight = parseFloat(document.getElementById('prog-weight').value);
+      const waist = parseFloat(document.getElementById('prog-waist').value);
+      const chest = parseFloat(document.getElementById('prog-chest').value);
+      STATE.progressLogs.unshift({
+        date: '2026-12-01',
+        weight,
+        waist,
+        chest,
+        milestone: 'New Check-In Recorded'
+      });
+      showToast('Body measurement milestone logged!', 'success');
+      renderCurrentPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 8: ONLINE BOOKING & PAYMENTS MODAL + INVOICE GENERATOR
+    // -------------------------------------------------------------------------
+    let CHECKOUT_CTX = { itemName: '', baseAmount: 0, joiningFee: 0, discountPct: 0, appliedCode: '' };
+
+    function openCheckoutModal(itemName, baseAmount, joiningFee = 0) {
+      CHECKOUT_CTX = { itemName, baseAmount, joiningFee, discountPct: 0, appliedCode: '' };
+      renderCheckoutModalContent();
+    }
+
+    function renderCheckoutModalContent() {
+      const discountAmt = Math.round(CHECKOUT_CTX.baseAmount * (CHECKOUT_CTX.discountPct / 100));
+      const taxable = Math.max(0, CHECKOUT_CTX.baseAmount - discountAmt + CHECKOUT_CTX.joiningFee);
+      const gst = Math.round(taxable * 0.18);
+      const finalPayable = taxable + gst;
+
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-fz-border pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-emerald-400"><i class="fa-solid fa-lock mr-1"></i>256-Bit SSL Encrypted Checkout</span>
+              <h3 class="font-display text-2xl font-bold uppercase mt-0.5">Complete Your Booking</h3>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="p-4 rounded-xl bg-fz-card border border-fz-border space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between font-bold text-white">
+              <span>${CHECKOUT_CTX.itemName}</span>
+              <span>₹${CHECKOUT_CTX.baseAmount.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Joining / Registration Fee</span>
+              <span>₹${CHECKOUT_CTX.joiningFee}</span>
+            </div>
+            ${discountAmt > 0 ? `
+              <div class="flex justify-between text-emerald-400 font-semibold">
+                <span>Promo Discount (${CHECKOUT_CTX.appliedCode} -${CHECKOUT_CTX.discountPct}%)</span>
+                <span>-₹${discountAmt.toLocaleString('en-IN')}</span>
+              </div>
+            ` : ''}
+            <div class="flex justify-between text-gray-400">
+              <span>GST (18%)</span>
+              <span>₹${gst.toLocaleString('en-IN')}</span>
+            </div>
+            <div class="border-t border-fz-border pt-2 flex justify-between font-bold text-base text-white">
+              <span>Total Payable</span>
+              <span class="text-fz-red">₹${finalPayable.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+
+          <!-- Promo Code Box -->
+          <div class="flex gap-2">
+            <input id="checkout-promo" type="text" placeholder="Discount code (Try FITSTART20 or STUDENT15)" value="${CHECKOUT_CTX.appliedCode}"
+                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-xs text-white uppercase" />
+            <button type="button" onclick="applyCheckoutPromo()" class="px-4 py-2.5 rounded-xl bg-fz-card hover:bg-fz-border border border-fz-border text-xs font-bold uppercase text-white">
+              Apply Code
+            </button>
+          </div>
+
+          <!-- Payment Form -->
+          <form onsubmit="processOnlinePayment(event, ${finalPayable})" class="space-y-4 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Full Name</label>
+                <input id="pay-name" type="text" required value="${STATE.currentUser ? STATE.currentUser.name : ''}" placeholder="Member Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Email for Digital Invoice</label>
+                <input id="pay-email" type="email" required value="${STATE.currentUser ? STATE.currentUser.email : ''}" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-400 mb-1.5">Select Payment Method</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="Credit / Debit Card" checked class="sr-only peer" />
+                  <div class="p-2.5 rounded-xl border border-fz-border bg-fz-card peer-checked:border-fz-red peer-checked:bg-fz-red/15 text-center text-xs font-semibold">
+                    <i class="fa-regular fa-credit-card block text-base mb-1"></i>Card
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="UPI Instant" class="sr-only peer" />
+                  <div class="p-2.5 rounded-xl border border-fz-border bg-fz-card peer-checked:border-fz-red peer-checked:bg-fz-red/15 text-center text-xs font-semibold">
+                    <i class="fa-solid fa-qrcode block text-base mb-1"></i>UPI
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="Net Banking" class="sr-only peer" />
+                  <div class="p-2.5 rounded-xl border border-fz-border bg-fz-card peer-checked:border-fz-red peer-checked:bg-fz-red/15 text-center text-xs font-semibold">
+                    <i class="fa-solid fa-building-columns block text-base mb-1"></i>NetBanking
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="payMethod" value="Digital Wallet" class="sr-only peer" />
+                  <div class="p-2.5 rounded-xl border border-fz-border bg-fz-card peer-checked:border-fz-red peer-checked:bg-fz-red/15 text-center text-xs font-semibold">
+                    <i class="fa-solid fa-wallet block text-base mb-1"></i>Wallet
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2 text-xs text-gray-400 cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 accent-fz-red" />
+              <span>I accept the <button type="button" onclick="openLegalModal('terms')" class="text-fz-red underline">Terms</button>, <button type="button" onclick="openLegalModal('refund')" class="text-fz-red underline">Refund Policy</button>, and <button type="button" onclick="openLegalModal('waiver')" class="text-fz-red underline">Health & Liability Waiver</button>.</span>
+            </label>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase tracking-wider shadow-lg shadow-fz-red/25 transition">
+              Pay ₹${finalPayable.toLocaleString('en-IN')} Securely
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function applyCheckoutPromo() {
+      const code = document.getElementById('checkout-promo').value.trim().toUpperCase();
+      const offer = STATE.offers.find(o => o.code === code && o.active);
+      if (!offer) {
+        showToast('Invalid or expired promo code. Try FITSTART20 or STUDENT15.', 'error');
+        return;
+      }
+      CHECKOUT_CTX.discountPct = offer.discountPct;
+      CHECKOUT_CTX.appliedCode = offer.code;
+      showToast(`Promo code ${offer.code} applied (${offer.discountPct}% off)!`, 'success');
+      renderCheckoutModalContent();
+    }
+
+    function processOnlinePayment(e, amount) {
+      e.preventDefault();
+      const memberName = document.getElementById('pay-name').value.trim();
+      const method = document.querySelector('input[name="payMethod"]:checked').value;
+      const invId = 'INV-2026-' + Math.floor(1000 + Math.random() * 8999);
+
+      STATE.payments.unshift({
+        id: invId,
+        member: memberName,
+        item: CHECKOUT_CTX.itemName,
+        amount,
+        method,
+        date: '2026-12-01',
+        status: 'Paid'
+      });
+
+      showToast(`Payment of ₹${amount.toLocaleString('en-IN')} successful! Digital invoice generated.`, 'success');
+      viewInvoiceModal(invId);
+    }
+
+    function viewInvoiceModal(invoiceId) {
+      const inv = STATE.payments.find(p => p.id === invoiceId);
+      if (!inv) return;
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-fz-border pb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-fz-red flex items-center justify-center"><i class="fa-solid fa-dumbbell text-white"></i></div>
+              <div>
+                <h3 class="font-display text-xl font-bold uppercase">Digital Tax Invoice</h3>
+                <span class="text-xs text-gray-400">${inv.id} • Paid via ${inv.method}</span>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold uppercase">PAID</span>
+          </div>
+          <div class="bg-fz-card border border-fz-border rounded-xl p-4 space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-400">Billed To:</span><strong class="text-white">${inv.member}</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Description:</span><strong class="text-white">${inv.item}</strong></div>
+            <div class="flex justify-between"><span class="text-gray-400">Transaction Date:</span><span class="text-gray-200">${inv.date}</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">GSTIN:</span><span class="text-gray-200">29AABCF8821R1Z5</span></div>
+            <div class="border-t border-fz-border pt-2 flex justify-between text-base font-bold">
+              <span>Total Amount Paid (Incl. GST):</span>
+              <span class="text-emerald-400">₹${inv.amount.toLocaleString('en-IN')}</span>
+            </div>
+          </div>
+          <div class="flex justify-end gap-3">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-fz-card border border-fz-border text-xs font-bold uppercase text-white hover:border-fz-red">
+              <i class="fa-solid fa-print mr-1"></i> Print / Save PDF
+            </button>
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-fz-red text-xs font-bold uppercase text-white">Done</button>
+          </div>
+        </div>
+      `, 'max-w-lg');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 9: GALLERY & TESTIMONIALS
+    // -------------------------------------------------------------------------
+    function renderGalleryPage() {
+      const cats = ['All', 'Equipment', 'Classes', 'Trainers', 'Events', 'Member Activities'];
+      const items = STATE.galleryFilter === 'All' ? STATE.gallery : STATE.gallery.filter(g => g.category === STATE.galleryFilter);
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Inside FitZone</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Gallery & Transformation Stories</h1>
+            </div>
+            <button onclick="openSubmitStoryModal()" class="px-5 py-3 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold text-xs uppercase tracking-wider self-start">
+              + Share Your Transformation Story
+            </button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            ${cats.map(c => `
+              <button onclick="STATE.galleryFilter='${c}'; renderCurrentPage()"
+                      class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition ${STATE.galleryFilter === c ? 'bg-fz-red border-fz-red text-white' : 'bg-fz-surface border-fz-border text-gray-300 hover:border-gray-500'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Photo/Video Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${items.map(g => `
+              <div onclick="openLightbox('${g.img}', '${g.title.replace(/'/g, "\\'")}', '${g.category}')"
+                   class="cursor-pointer bg-fz-surface border border-fz-border hover:border-fz-red rounded-2xl overflow-hidden group">
+                <div class="h-60 relative overflow-hidden">
+                  <img src="${g.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-fz-black/80 text-[11px] font-bold text-white border border-fz-border">
+                    ${g.type === 'Video Highlight' ? '<i class="fa-solid fa-play text-fz-red mr-1"></i>' : ''}${g.type}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <span class="text-[11px] font-bold uppercase text-fz-red">${g.category}</span>
+                  <h3 class="font-bold text-white text-sm mt-0.5">${g.title}</h3>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Member Reviews & Consent-Verified Transformation Stories -->
+          <div class="pt-6 border-t border-fz-border space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="font-display text-3xl font-bold uppercase">Verified Member Reviews & Transformations</h2>
+              <span class="text-xs text-gray-400"><i class="fa-solid fa-user-shield text-emerald-400 mr-1"></i> Published only with explicit written member consent</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${STATE.testimonials.map(t => `
+                <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <div class="text-amber-400 text-sm">${'<i class="fa-solid fa-star"></i>'.repeat(t.rating)}</div>
+                    <span class="text-[10px] uppercase font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Consent Verified</span>
+                  </div>
+                  <p class="text-sm text-gray-300 leading-relaxed">"${t.quote}"</p>
+                  <div class="pt-3 border-t border-fz-border">
+                    <div class="font-bold text-white text-sm">${t.name}</div>
+                    <div class="text-xs text-gray-400">${t.role}</div>
+                    <div class="text-xs font-bold text-fz-red mt-1">${t.beforeAfter}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLightbox(img, title, category) {
+      openModal(`
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="text-xs font-bold uppercase text-fz-red">${category}</span>
+              <h3 class="font-display text-xl font-bold uppercase">${title}</h3>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <img src="${img}" onerror="this.src='${FALLBACK_IMG}'" alt="${title}" class="w-full max-h-[65vh] object-cover rounded-xl" />
+        </div>
+      `, 'max-w-3xl');
+    }
+
+    function openSubmitStoryModal() {
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex justify-between items-center border-b border-fz-border pb-3">
+            <h3 class="font-display text-2xl font-bold uppercase">Submit Review & Transformation Story</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form onsubmit="submitNewTestimonial(event)" class="space-y-3.5 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="rev-name" type="text" required placeholder="Your Full Name" class="px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              <input id="rev-milestone" type="text" required placeholder="Achievement (e.g., Lost 8 kg in 4 mos)" class="px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+            </div>
+            <textarea id="rev-quote" rows="3" required placeholder="Share your experience with FitZone coaches and classes..." class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white"></textarea>
+            <label class="flex items-start gap-2.5 text-xs text-gray-300 bg-fz-card p-3 rounded-xl border border-fz-border cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 accent-fz-red" />
+              <span><strong>Mandatory Media & Story Consent:</strong> I explicitly consent to FitZone Fitness Centre publishing my review and fitness milestone on its website and member showcase.</span>
+            </label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-fz-red text-white font-bold text-xs uppercase tracking-wider">Submit Verified Story</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitNewTestimonial(e) {
+      e.preventDefault();
+      STATE.testimonials.unshift({
+        id: 'rev' + Date.now(),
+        name: document.getElementById('rev-name').value.trim(),
+        role: 'Verified FitZone Member',
+        rating: 5,
+        quote: document.getElementById('rev-quote').value.trim(),
+        beforeAfter: document.getElementById('rev-milestone').value.trim(),
+        consentVerified: true
+      });
+      closeModal();
+      showToast('Thank you! Your consent-verified story has been published.', 'success');
+      renderCurrentPage();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 10: BLOG (Categories, Search, Recent Posts, Social Share)
+    // -------------------------------------------------------------------------
+    function renderBlogPage() {
+      const cats = ['All', 'Exercise', 'Nutrition', 'Recovery', 'Motivation'];
+      const filtered = STATE.blogs.filter(b => {
+        const matchCat = STATE.blogCategory === 'All' || b.category === STATE.blogCategory;
+        const q = STATE.blogSearch.toLowerCase();
+        const matchSearch = !q || b.title.toLowerCase().includes(q) || b.excerpt.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Knowledge Hub</span>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Fitness, Nutrition & Recovery Blog</h1>
+            </div>
+            <div class="w-full md:w-72">
+              <input type="search" value="${STATE.blogSearch}" oninput="STATE.blogSearch=this.value; renderCurrentPage()"
+                     placeholder="Search articles..." class="w-full px-4 py-2.5 rounded-xl bg-fz-surface border border-fz-border text-sm text-white focus:border-fz-red focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${cats.map(c => `
+              <button onclick="STATE.blogCategory='${c}'; renderCurrentPage()"
+                      class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition ${STATE.blogCategory === c ? 'bg-fz-red border-fz-red text-white' : 'bg-fz-surface border-fz-border text-gray-300'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Articles List -->
+            <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${filtered.map(b => `
+                <article class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <img src="${b.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${b.title}" class="w-full h-48 object-cover" />
+                    <div class="p-5 space-y-2.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-fz-red font-bold uppercase">${b.category}</span>
+                        <span class="text-gray-400">${b.readTime}</span>
+                      </div>
+                      <h2 class="font-display text-xl font-bold uppercase text-white leading-snug">${b.title}</h2>
+                      <p class="text-xs text-gray-400 leading-relaxed">${b.excerpt}</p>
+                    </div>
+                  </div>
+                  <div class="px-5 pb-5 pt-3 border-t border-fz-border flex items-center justify-between text-xs">
+                    <div>
+                      <div class="font-semibold text-gray-200">${b.author}</div>
+                      <div class="text-gray-500">${b.date}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="shareArticle('${b.title.replace(/'/g, "\\'")}')" aria-label="Share article" class="p-2 rounded-lg bg-fz-card border border-fz-border hover:text-fz-red"><i class="fa-solid fa-share-nodes"></i></button>
+                      <button onclick="openArticleModal('${b.id}')" class="px-3 py-2 rounded-lg bg-fz-red text-white font-bold uppercase">Read</button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <!-- Sidebar: Recent Posts & Disclaimer -->
+            <aside class="space-y-6">
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-4">
+                <h3 class="font-display text-xl font-bold uppercase">Recent Posts</h3>
+                <div class="space-y-3">
+                  ${STATE.blogs.map(b => `
+                    <button onclick="openArticleModal('${b.id}')" class="text-left block w-full p-3 rounded-xl bg-fz-card hover:border-fz-red border border-fz-border transition">
+                      <div class="text-xs font-bold text-white line-clamp-1">${b.title}</div>
+                      <div class="text-[11px] text-gray-400 mt-1">${b.author} • ${b.date}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-5 text-xs text-gray-400 leading-relaxed">
+                <strong class="text-white block mb-1">Editorial & Medical Note:</strong>
+                All FitZone blog content is reviewed by certified coaches for general fitness education and is not a substitute for individualized medical advice.
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    function openArticleModal(id) {
+      const b = STATE.blogs.find(item => item.id === id);
+      if (!b) return;
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-fz-red">${b.category} • ${b.readTime}</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase mt-1">${b.title}</h2>
+              <p class="text-xs text-gray-400 mt-1">By <strong>${b.author}</strong> • Published ${b.date}</p>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <img src="${b.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${b.title}" class="w-full h-56 object-cover rounded-xl" />
+          <p class="text-sm text-gray-200 leading-relaxed">${b.content}</p>
+          <div class="pt-4 border-t border-fz-border flex justify-between items-center">
+            <button onclick="shareArticle('${b.title.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-fz-card border border-fz-border text-xs font-bold text-white hover:border-fz-red">
+              <i class="fa-solid fa-share-nodes mr-1"></i> Copy Share Link
+            </button>
+            <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-fz-red text-xs font-bold uppercase text-white">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function shareArticle(title) {
+      const dummyInput = document.createElement('input');
+      dummyInput.value = `${title} — Read at FitZone Fitness Centre`;
+      document.body.appendChild(dummyInput);
+      dummyInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummyInput);
+      showToast('Article share link copied to clipboard!', 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 11: CONTACT PAGE, EMBEDDED MAP & FAQ
+    // -------------------------------------------------------------------------
+    function renderContactPage() {
+      const faqs = [
+        { q: 'Can I try FitZone before purchasing a membership?', a: 'Yes! Click "Book a Free Trial" anywhere on the site to schedule a complimentary 1-day gym and group class pass with an intro trainer orientation.' },
+        { q: 'What are your cancellation and refund policies?', a: 'All new memberships carry a 7-day full cooling-off refund guarantee (less any consumed PT sessions). Quarterly, Half-Yearly, and Annual plans also include travel freeze options.' },
+        { q: 'Is parking available and is the gym wheelchair accessible?', a: 'Yes, we provide 2 hours of free covered parking and full elevator/ramp accessibility across all workout zones and washrooms.' },
+        { q: 'Do I need prior gym experience to join CrossFit or Strength classes?', a: 'Not at all. Our coaches scale every movement to your current mobility and strength level.' }
+      ];
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+          <div class="max-w-3xl">
+            <span class="text-fz-red font-bold uppercase tracking-widest text-xs">Get In Touch</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">Contact FitZone & Visit Our Club</h1>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Contact Form -->
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-display text-2xl font-bold uppercase">Send Us a Message</h2>
+              <form onsubmit="handleContactSubmit(event)" class="space-y-4 text-sm">
+                <!-- Anti-spam honeypot field -->
+                <input type="text" id="contact-honeypot" class="hidden" tabindex="-1" autocomplete="off" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1">Full Name *</label>
+                    <input id="c-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1">Email Address *</label>
+                    <input id="c-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1">Phone Number *</label>
+                    <input id="c-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-gray-400 mb-1">Subject *</label>
+                    <select id="c-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                      <option>Membership & Corporate Inquiry</option>
+                      <option>Personal Training Consultation</option>
+                      <option>Group Class Schedule Question</option>
+                      <option>Feedback / Support</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-400 mb-1">Message *</label>
+                  <textarea id="c-msg" rows="4" required placeholder="How can our fitness advisors help you?" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase text-xs tracking-wider transition">
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+            <!-- Contact Info, Emergency Details & Interactive Map Card -->
+            <div class="space-y-6">
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-4 text-sm">
+                <h2 class="font-display text-2xl font-bold uppercase">Club Coordinates & Hours</h2>
+                <div class="space-y-3 text-gray-300">
+                  <div class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-fz-red mt-1"></i><span>4th Floor, Apex Arena Complex, MG Road, Bengaluru 560001</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-phone text-fz-red"></i><span>Front Desk: +91 80 4123 9800</span></div>
+                  <div class="flex items-center gap-3 text-amber-400 font-semibold"><i class="fa-solid fa-truck-medical"></i><span>24/7 Emergency & First-Aid Line: +91 98450 91100</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-solid fa-envelope text-fz-red"></i><span>hello@fitzonecentre.com</span></div>
+                  <div class="flex items-center gap-3"><i class="fa-regular fa-clock text-fz-red"></i><span>Mon–Sat: 5:00 AM – 11:00 PM | Sun: 6:00 AM – 9:00 PM</span></div>
+                </div>
+              </div>
+
+              <!-- Embedded OpenStreetMap Directions Frame -->
+              <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden">
+                <iframe title="FitZone Fitness Centre Location Map"
+                        class="w-full h-60 border-0 grayscale invert contrast-125 opacity-85"
+                        loading="lazy"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=77.6000%2C12.9710%2C77.6150%2C12.9800&layer=mapnik&marker=12.9755%2C77.6075">
+                </iframe>
+                <div class="p-3.5 bg-fz-card flex items-center justify-between text-xs">
+                  <span class="text-gray-400">2 mins walk from MG Road Metro Station (Gate B)</span>
+                  <a href="https://www.openstreetmap.org/?mlat=12.9755&mlon=77.6075#map=16/12.9755/77.6075" target="_blank" rel="noopener" class="text-fz-red font-bold hover:underline">Get Directions →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 class="font-display text-2xl font-bold uppercase">Frequently Asked Questions</h2>
+            <div class="divide-y divide-fz-border">
+              ${faqs.map((item, idx) => `
+                <details class="py-4 group" ${idx === 0 ? 'open' : ''}>
+                  <summary class="flex items-center justify-between cursor-pointer font-bold text-sm sm:text-base text-white list-none">
+                    <span>${item.q}</span>
+                    <i class="fa-solid fa-chevron-down text-fz-red text-xs group-open:rotate-180 transition"></i>
+                  </summary>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-2.5 leading-relaxed">${item.a}</p>
+                </details>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      if (document.getElementById('contact-honeypot').value !== '') return; // Spam check
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const subject = document.getElementById('c-subject').value;
+      STATE.enquiries.unshift({
+        id: 'ENQ-' + Math.floor(103 + Math.random() * 899),
+        name,
+        email,
+        phone,
+        subject,
+        status: 'New',
+        date: '2026-12-01'
+      });
+      e.target.reset();
+      showToast(`Thank you, ${name}! Your enquiry has been received. Our team will respond within 2 business hours.`, 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 12: ADMINISTRATION PANEL (Role-Based Access Control + CSV Export)
+    // -------------------------------------------------------------------------
+    function renderAdminPage() {
+      const rolePermissions = {
+        Administrator: ['overview', 'members', 'classes', 'payments', 'enquiries', 'offers'],
+        Receptionist: ['overview', 'members', 'classes', 'enquiries'],
+        Trainer: ['overview', 'classes']
+      };
+      const allowedTabs = rolePermissions[STATE.adminRole];
+      if (!allowedTabs.includes(STATE.adminTab)) STATE.adminTab = 'overview';
+
+      const totalRevenue = STATE.payments.reduce((acc, p) => acc + p.amount, 0);
+
+      return `
+        <div class="animate-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <!-- Admin Top Header & RBAC Switcher -->
+          <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-400 text-[11px] font-bold uppercase">
+                  RBAC Active: ${STATE.adminRole}
+                </span>
+                <span class="text-xs text-gray-500">• Automated Daily Backup Verified</span>
+              </div>
+              <h1 class="font-display text-3xl font-bold uppercase mt-1">FitZone Operations & Admin Panel</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2 bg-fz-card border border-fz-border rounded-xl px-3 py-2 text-xs">
+                <span class="text-gray-400">Switch Role:</span>
+                <select onchange="STATE.adminRole=this.value; renderCurrentPage()" class="bg-transparent font-bold text-white focus:outline-none">
+                  <option value="Administrator" ${STATE.adminRole === 'Administrator' ? 'selected' : ''}>Administrator (Full Access)</option>
+                  <option value="Receptionist" ${STATE.adminRole === 'Receptionist' ? 'selected' : ''}>Receptionist (Front Desk)</option>
+                  <option value="Trainer" ${STATE.adminRole === 'Trainer' ? 'selected' : ''}>Trainer (Classes & Roster)</option>
+                </select>
+              </div>
+              <button onclick="exportAdminCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition">
+                <i class="fa-solid fa-file-csv mr-1"></i> Export CSV Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Module Navigation Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${allowedTabs.map(tab => `
+              <button onclick="STATE.adminTab='${tab}'; renderCurrentPage()"
+                      class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition ${STATE.adminTab === tab ? 'bg-fz-red border-fz-red text-white' : 'bg-fz-surface border-fz-border text-gray-300'}">
+                ${tab}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Admin Module Content -->
+          ${STATE.adminTab === 'overview' ? `
+            <div class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+                  <span class="text-xs text-gray-400 uppercase">Active Members</span>
+                  <div class="font-display text-3xl font-bold text-white mt-1">${STATE.members.length} <span class="text-xs text-emerald-400 font-sans">+14% MoM</span></div>
+                </div>
+                <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+                  <span class="text-xs text-gray-400 uppercase">Scheduled Classes</span>
+                  <div class="font-display text-3xl font-bold text-white mt-1">${STATE.classes.length}</div>
+                </div>
+                <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+                  <span class="text-xs text-gray-400 uppercase">Recorded Revenue</span>
+                  <div class="font-display text-3xl font-bold text-emerald-400 mt-1">${STATE.adminRole === 'Administrator' ? '₹' + totalRevenue.toLocaleString('en-IN') : 'Restricted'}</div>
+                </div>
+                <div class="bg-fz-surface border border-fz-border rounded-2xl p-5">
+                  <span class="text-xs text-gray-400 uppercase">Open Enquiries</span>
+                  <div class="font-display text-3xl font-bold text-amber-400 mt-1">${STATE.enquiries.length}</div>
+                </div>
+              </div>
+
+              <!-- Visual Attendance & Revenue Bar Summary -->
+              <div class="bg-fz-surface border border-fz-border rounded-2xl p-6">
+                <h2 class="font-display text-xl font-bold uppercase mb-4">Weekly Class Utilization Report</h2>
+                <div class="space-y-3 text-xs">
+                  ${STATE.classes.slice(0, 5).map(c => {
+                    const pct = Math.round((c.booked / c.capacity) * 100);
+                    return `
+                      <div>
+                        <div class="flex justify-between mb-1">
+                          <span class="font-semibold text-white">${c.name} (${c.day})</span>
+                          <span class="text-gray-400">${c.booked}/${c.capacity} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-fz-card rounded-full overflow-hidden">
+                          <div class="h-full bg-fz-red" style="width:${pct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${STATE.adminTab === 'members' ? `
+            <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden">
+              <div class="p-5 border-b border-fz-border flex justify-between items-center">
+                <h2 class="font-display text-xl font-bold uppercase">Member Directory</h2>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-fz-card text-gray-400 uppercase">
+                    <tr><th class="p-4">ID</th><th class="p-4">Name</th><th class="p-4">Plan</th><th class="p-4">Status</th><th class="p-4">Expiry</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-fz-border">
+                    ${STATE.members.map(m => `
+                      <tr>
+                        <td class="p-4 font-bold text-fz-red">${m.id}</td>
+                        <td class="p-4 font-semibold text-white">${m.name}<span class="block text-gray-400 font-normal">${m.email}</span></td>
+                        <td class="p-4">${m.plan}</td>
+                        <td class="p-4"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">${m.status}</span></td>
+                        <td class="p-4">${m.expiry}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${STATE.adminTab === 'classes' ? `
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 class="font-display text-xl font-bold uppercase">Manage Class Schedule</h2>
+                <form onsubmit="adminAddClass(event)" class="flex flex-wrap gap-2 text-xs">
+                  <input id="adm-cls-name" type="text" required placeholder="New Class Title" class="px-3 py-2 rounded-lg bg-fz-card border border-fz-border text-white" />
+                  <select id="adm-cls-type" class="px-3 py-2 rounded-lg bg-fz-card border border-fz-border text-white">
+                    <option>HIIT</option><option>Yoga</option><option>Strength Training</option><option>Spinning</option>
+                  </select>
+                  <button type="submit" class="px-4 py-2 rounded-lg bg-fz-red text-white font-bold uppercase">+ Add Class</button>
+                </form>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-fz-card text-gray-400 uppercase">
+                    <tr><th class="p-3">Class</th><th class="p-3">Trainer</th><th class="p-3">Schedule</th><th class="p-3">Booked</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-fz-border">
+                    ${STATE.classes.map(c => `
+                      <tr>
+                        <td class="p-3 font-bold text-white">${c.name}</td>
+                        <td class="p-3">${c.trainer}</td>
+                        <td class="p-3">${c.day} • ${c.time}</td>
+                        <td class="p-3">${c.booked} / ${c.capacity}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${STATE.adminTab === 'payments' ? `
+            <div class="bg-fz-surface border border-fz-border rounded-2xl overflow-hidden">
+              <div class="p-5 border-b border-fz-border"><h2 class="font-display text-xl font-bold uppercase">Financial Transactions & Invoices</h2></div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-fz-card text-gray-400 uppercase">
+                    <tr><th class="p-4">Invoice</th><th class="p-4">Member</th><th class="p-4">Item</th><th class="p-4">Method</th><th class="p-4">Amount</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-fz-border">
+                    ${STATE.payments.map(p => `
+                      <tr>
+                        <td class="p-4 font-bold text-fz-red">${p.id}</td>
+                        <td class="p-4 text-white">${p.member}</td>
+                        <td class="p-4">${p.item}</td>
+                        <td class="p-4">${p.method}</td>
+                        <td class="p-4 font-bold text-emerald-400">₹${p.amount.toLocaleString('en-IN')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${STATE.adminTab === 'enquiries' ? `
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-4">
+              <h2 class="font-display text-xl font-bold uppercase">Member & Corporate Enquiries</h2>
+              <div class="space-y-3">
+                ${STATE.enquiries.map(eq => `
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                      <div class="font-bold text-white">${eq.subject}</div>
+                      <div class="text-gray-400">${eq.name} • ${eq.email} • ${eq.phone}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 font-bold self-start">${eq.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${STATE.adminTab === 'offers' ? `
+            <div class="bg-fz-surface border border-fz-border rounded-2xl p-6 space-y-4">
+              <h2 class="font-display text-xl font-bold uppercase">Active Promotional Discount Codes</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                ${STATE.offers.map(o => `
+                  <div class="p-4 rounded-xl bg-fz-card border border-fz-border flex justify-between items-center">
+                    <div>
+                      <div class="font-display text-lg font-bold text-fz-red">${o.code} (${o.discountPct}% OFF)</div>
+                      <div class="text-gray-400">${o.desc}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 font-bold">Active</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function adminAddClass(e) {
+      e.preventDefault();
+      const name = document.getElementById('adm-cls-name').value.trim();
+      const type = document.getElementById('adm-cls-type').value;
+      STATE.classes.unshift({
+        id: 'c' + Date.now(),
+        name,
+        type,
+        trainer: 'Vikram Rathore',
+        day: 'Saturday',
+        time: '11:00 AM',
+        duration: '50 min',
+        difficulty: 'Intermediate',
+        capacity: 18,
+        booked: 1,
+        waitlist: 0
+      });
+      showToast(`New class "${name}" published to live weekly timetable!`, 'success');
+      renderCurrentPage();
+    }
+
+    function exportAdminCSV() {
+      const rows = [
+        ['Invoice ID', 'Member', 'Description', 'Method', 'Amount (INR)', 'Date'],
+        ...STATE.payments.map(p => [p.id, p.member, p.item, p.method, p.amount, p.date])
+      ];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'FitZone_Operations_Report_2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV Operations & Revenue Report downloaded!', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. FREE TRIAL MODAL & LEGAL/SAFETY POLICY MODALS
+    // -------------------------------------------------------------------------
+    function openTrialModal() {
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-fz-border pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-fz-red">Complimentary Guest Experience</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase mt-0.5">Book Your Free 1-Day Trial</h3>
+            </div>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form onsubmit="submitFreeTrial(event)" class="space-y-4 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Full Name *</label>
+                <input id="trial-name" type="text" required placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Mobile Number *</label>
+                <input id="trial-phone" type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Email Address *</label>
+                <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Preferred Trial Date *</label>
+                <input type="date" required value="2026-12-03" class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">What would you like to try?</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl bg-fz-card border border-fz-border text-white">
+                <option>Full Gym Floor + Coach Orientation</option>
+                <option>Group Class Pass (Yoga / Zumba / HIIT / Spinning)</option>
+                <option>Body Composition Scan & Fitness Consultation</option>
+              </select>
+            </div>
+            <label class="flex items-start gap-2 text-xs text-gray-400 cursor-pointer">
+              <input type="checkbox" required class="mt-0.5 accent-fz-red" />
+              <span>I confirm I am medically fit for physical exercise and agree to FitZone's <button type="button" onclick="openLegalModal('waiver')" class="text-fz-red underline">Guest Health & Liability Waiver</button>.</span>
+            </label>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-fz-red hover:bg-fz-darkred text-white font-bold uppercase tracking-wider">
+              Confirm Free Trial Pass
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitFreeTrial(e) {
+      e.preventDefault();
+      const name = document.getElementById('trial-name').value.trim();
+      closeModal();
+      showToast(`Free Trial Pass issued for ${name}! Check your SMS/Email for your QR entry pass.`, 'success');
+    }
+
+    function openLegalModal(docKey) {
+      const docs = {
+        privacy: {
+          title: 'Privacy Policy & Data Protection',
+          body: 'FitZone Fitness Centre encrypts all member personal, biometric, and payment records using 256-bit TLS/SSL. We never sell personal data to third parties. Members may request full data export or account deletion anytime through the Member Portal.'
+        },
+        terms: {
+          title: 'Terms & Conditions of Membership',
+          body: 'Memberships are personal and non-transferable unless specified under Family/Elite tiers. Proper athletic footwear, hand towels, and equipment re-racking are mandatory across all training zones.'
+        },
+        refund: {
+          title: 'Refund & Cancellation Policy',
+          body: 'New members qualify for a 100% refund within 7 calendar days of purchase (minus any completed 1-on-1 Personal Training sessions). Recurring monthly plans can be cancelled up to 48 hours before the next billing date with zero penalty.'
+        },
+        health: {
+          title: 'PAR-Q Health Declaration',
+          body: 'Members confirm they have no undisclosed cardiovascular, respiratory, or orthopedic conditions that prohibit physical exertion, or have obtained written medical clearance from a licensed physician.'
+        },
+        waiver: {
+          title: 'Informed Consent & Liability Waiver',
+          body: 'Physical exercise involves inherent risks. By using FitZone facilities, members agree to follow certified trainer safety instructions, use spotters/safety pins on racks, and report any equipment wear immediately.'
+        },
+        emergency: {
+          title: 'Emergency & AED Safety Protocol',
+          body: 'An Automated External Defibrillator (AED) and trauma first-aid kit are stationed at the Main Reception Desk and Turf Arena. All floor coaches are CPR/AED certified. Emergency Desk Direct Line: +91 98450 91100 | National Emergency: 112.'
+        }
+      };
+      const d = docs[docKey] || docs.terms;
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex justify-between items-center border-b border-fz-border pb-3">
+            <h3 class="font-display text-2xl font-bold uppercase text-white">${d.title}</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <p class="text-sm text-gray-300 leading-relaxed">${d.body}</p>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-fz-red text-xs font-bold uppercase text-white">Understood</button>
+          </div>
+        </div>
+      `, 'max-w-lg');
+    }
+
+    // =========================================================================
+    // 5. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
